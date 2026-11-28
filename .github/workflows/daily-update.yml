@@ -15,7 +15,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,6 +25,10 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Check official pages
         run: python scripts/update.py
+      - name: Read company lists of new or changed plans
+        run: |
+          pip install --quiet pdfplumber==0.11.4
+          python scripts/extract_companies.py
       - name: Commit data
         if: always()
         run: |

@@ -48,6 +48,29 @@ NEW_B = ('<tr><td>青森県</td><td>りんご関連産業</td><td><a href="pdf/b
          '<td><a href="pdf/b-keikaku/aomoriken_ringo_1-4.pdf">企業リスト（PDF／3KB）</a></td></tr>')
 
 
+class Companies(unittest.TestCase):
+    def test_company_tables(self):
+        import extract_companies as ec
+        pages = [{"tables": [[
+            ["地域産業クラスター計画において計画推進の核となる企業リスト", "", "", ""],
+            ["No.", "企業名", "法人番号（13桁）", "コネクター度・ハブ度が相対的に高い企業\n以下のいずれかに"],
+            ["例", "ABC株式会社", "1234567890123", "○、×"],
+            ["1", "クオリカプス株式会社", "5150001005846", "━"],
+            ["2", "県内茶生産者", "-", "〇"],
+            ["", "", "", ""],
+        ]]}, {"tables": [[
+            ["35", "株式会社\n三五関東", "９０１３４０１００５９２１", "━"],
+            ["36", "クオリカプス株式会社", "5150001005846", "━"],
+        ]]}]
+        rows = ec.companies_from_pages(pages)
+        self.assertEqual([r["name"] for r in rows], ["クオリカプス株式会社", "県内茶生産者", "株式会社三五関東"])
+        self.assertEqual([r["number"] for r in rows], ["5150001005846", "", "9013401005921"])
+        self.assertEqual([r["hub"] for r in rows], [False, True, False])
+        role = ec.companies_from_pages([{"tables": [[["No.", "役割", "企業名", "法人番号\n（13桁）", "ハブ度"], ["1", "大手企業", "株式会社 日立製作所", "", "━"]]]}])
+        self.assertEqual(role, [{"name": "株式会社 日立製作所", "number": "", "hub": False, "role": "大手企業"}])
+        self.assertEqual(ec.company_key("ＡＧＣ 株式会社", ""), ec.company_key("AGC株式会社", ""))
+
+
 class Parsing(unittest.TestCase):
     def test_plan_tables(self):
         plans = update.parse_plans(PLANS % "", PLANS_URL)

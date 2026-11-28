@@ -38,6 +38,9 @@ table{border-collapse:collapse;font-size:13px}
 .list td{border-bottom:1px solid var(--line);padding:8px 10px 8px 6px;vertical-align:top}
 .list td.nw{white-space:nowrap}
 .list tr.new td:first-child{box-shadow:inset 3px 0 0 var(--ok)}
+.list details summary{cursor:pointer;white-space:nowrap}
+.list details div{max-width:340px;white-space:normal;max-height:220px;overflow:auto}
+.linkish{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:2px;text-align:left;font-weight:500}
 .matrix th,.matrix td{border:1px solid var(--line);padding:0}
 .matrix thead th{vertical-align:bottom;padding:6px 2px;font-weight:600;font-size:12px;height:150px;min-width:34px;background:var(--panel);position:sticky;top:0;z-index:2}
 .matrix thead th span{writing-mode:vertical-rl;white-space:nowrap}
@@ -76,6 +79,7 @@ footer{color:var(--muted);font-size:12px}
 <div class="card"><p class="muted">タイプB 地域産業クラスター計画</p><p class="kpi-value"><span id="k-b">—</span><small>件</small></p></div>
 <div class="card"><p class="muted">タイプC 地場産業成長プラン</p><p class="kpi-value"><span id="k-c">—</span><small>件</small></p></div>
 <div class="card"><p class="muted">タイプA 戦略産業クラスター計画</p><p class="kpi-value"><span id="k-a">—</span><small>件</small></p></div>
+<div class="card"><p class="muted">計画に名前のある企業・団体</p><p class="kpi-value"><span id="k-co">—</span><small>社</small></p><p class="muted">うち複数の都道府県にまたがる <span id="k-cross">—</span> 社</p></div>
 <div class="card"><p class="muted">初回収集後に追加された計画</p><p class="kpi-value"><span id="k-new">—</span><small>件</small></p><p class="muted">初回収集：2026/11/28</p></div>
 </section>
 
@@ -105,14 +109,16 @@ footer{color:var(--muted);font-size:12px}
 <section class="card" id="tab-network" hidden>
 <h2>自治体とジャンルのつながり</h2>
 <p class="muted">線は計画を表します。丸に触れるとつながる相手だけを残し、押すとその名前で絞り込みます。</p>
-<label class="muted" id="co-toggle" hidden><input type="checkbox" id="show-co"> 企業を表示</label>
+<label class="muted" id="co-toggle" hidden><input type="checkbox" id="show-co" checked> 複数の都道府県の計画に登場する企業を表示（<span id="co-n">0</span>社。絞り込んで計画が8件以下になると全企業を表示）</label>
 <div id="net"></div>
-<div class="legend"><span><i class="dot" style="background:var(--accent)"></i>ジャンル</span><span><i class="dot" style="background:var(--c)"></i>都道府県</span><span><i class="dot" style="background:var(--a)"></i>市区町村</span><span id="co-legend" hidden><i class="dot" style="background:var(--muted)"></i>企業</span></div>
+<div class="legend"><span><i class="dot" style="background:var(--accent)"></i>ジャンル</span><span><i class="dot" style="background:var(--c)"></i>都道府県</span><span><i class="dot" style="background:var(--a)"></i>市区町村</span><span id="co-legend" hidden><i class="dot" style="background:var(--muted)"></i>企業・団体</span></div>
 </section>
 
 <section id="tab-groups" hidden>
 <div class="card" style="margin-bottom:14px"><h2>似た動きのある地域</h2><p class="muted">同じジャンルで2つ以上の都道府県が計画を出しているものを、地域数の多い順に並べています。呼びかけ文は下書きなので、送る前に各計画の中身を確認してください。</p></div>
 <div class="groups" id="groups"></div>
+<div class="card" style="margin-top:14px" id="shared-card" hidden><h2>同じ企業が関わる地域</h2><p class="muted">複数の都道府県の計画で、核となる企業として名前が挙がっている企業・団体です。法人番号（ない場合は社名）が同じものを同一とみなしています。社名を押すとその企業で絞り込みます。</p>
+<div class="scroll"><table class="list" style="min-width:560px"><thead><tr><th>企業・団体</th><th>計画数</th><th>名前が挙がっている計画</th></tr></thead><tbody id="shared"></tbody></table></div><p class="muted" id="shared-more"></p></div>
 </section>
 
 <section class="card" id="tab-list" hidden>
@@ -124,7 +130,7 @@ footer{color:var(--muted);font-size:12px}
 <li>出典は内閣官房「これまでに策定された地域未来戦略に関する3類型の計画一覧」です。GitHub Actions が毎朝この表を確認し、増えた計画を追加日つきで記録します。</li>
 <li>ジャンルは、分野・品目・計画名に含まれる語句から自動で付けています（docs/data/genres.json）。1つの計画に複数のジャンルが付くことがあり、内閣官房の公式な分類ではありません。</li>
 <li>2026/11/28の初回収集時点で掲載済みだった計画は、公式ページに掲載日の表示がないため追加日が空欄です。</li>
-<li>企業名は、各計画の「企業リスト」PDFからの取り込みがまだできていません。データが入ると、検索・一覧・ネットワーク図に反映されます。</li>
+<li>企業・団体名は、各計画の「企業リスト」PDF（計画推進の核となる企業リスト）の表から読み取っています。法人番号が同じもの、番号がない場合は表記をならした社名が同じものを同一の企業として数えます。支社名つきの表記や番号の誤記があると、別企業に分かれたり同一とみなされたりすることがあります。</li>
 </ul></details>
 <footer>データは <a href="https://github.com/RimgO/jp-government-topics">RimgO/jp-government-topics</a> の GitHub Actions が更新します。図の描画に <a href="https://d3js.org/">D3</a>（ISC License）を使用しています。</footer>
 </main>
@@ -137,7 +143,9 @@ const get = name => fetch('data/' + name + '.json', {cache: 'no-store'}).then(r 
 const PREFS = '北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県'.split(' ');
 const TYPE = {A: '戦略産業クラスター計画', B: '地域産業クラスター計画', C: '地場産業成長プラン'};
 const daysAgo = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); };
-let PLANS = [], GENRES = [], tab = 'matrix';
+let PLANS = [], GENRES = [], COMPANIES = new Map(), tab = 'matrix';
+const fold = t => String(t).normalize('NFKC').toLowerCase();
+const companyKey = (name, number) => number || fold(name).replace(/\s+/g, '');
 
 // 「鳥取県智頭町」「大阪府・大阪市・堺市」を、都道府県と市区町村の並びに分ける
 function owners(text) {
@@ -150,23 +158,24 @@ function owners(text) {
   return out;
 }
 
-function prepare(plans, rules) {
+function prepare(plans, rules, lists) {
   const tests = rules.map(r => [r.genre, new RegExp(r.pattern)]);
   return plans.filter(p => !p.removed).map(p => {
     const text = [p.field, p.items, p.name].join(' ');
     const genres = tests.filter(t => t[1].test(text)).map(t => t[0]);
     const own = owners(p.owner);
-    const companies = Array.isArray(p.companies) ? p.companies : [];
+    const cos = (lists[p.id] || []).map(c => ({key: companyKey(c[0], c[1]), name: c[0]}));
+    const companies = cos.map(c => c.name);
     return Object.assign({}, p, {
-      genres: genres.length ? genres : ['その他'], owners: own, prefs: own.filter(o => o.pref).map(o => o.name), companies,
-      hay: ['タイプ' + p.type, TYPE[p.type], p.owner, own.map(o => o.name).join(' '), p.field, p.items, p.name, genres.join(' '), companies.join(' ')].join(' ').toLowerCase(),
+      genres: genres.length ? genres : ['その他'], owners: own, prefs: own.filter(o => o.pref).map(o => o.name), companies, cos,
+      hay: fold(['タイプ' + p.type, TYPE[p.type], p.owner, own.map(o => o.name).join(' '), p.field, p.items, p.name, genres.join(' '), companies.join(' ')].join(' ')),
     });
   });
 }
 
 function filtered() {
   const types = Array.from(document.querySelectorAll('.type:checked')).map(c => c.value);
-  const terms = $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const terms = fold($('q').value).split(/\s+/).filter(Boolean);
   const period = $('period').value;
   const since = period === '30' ? daysAgo(30) : period === '90' ? daysAgo(90) : '';
   return PLANS.filter(p => types.includes(p.type) && terms.every(t => p.hay.includes(t))
@@ -201,10 +210,20 @@ function drawMatrix(plans) {
   }));
 }
 
+// 絞り込んだ計画のうち、複数の都道府県にまたがって名前が挙がる企業
+function sharedCompanies(plans) {
+  const m = new Map();
+  plans.forEach(p => p.cos.forEach(c => { if (!m.has(c.key)) m.set(c.key, {key: c.key, name: c.name, plans: []}); const e = m.get(c.key); e.plans.push(p); if (c.name.length < e.name.length) e.name = c.name; }));
+  return Array.from(m.values()).filter(e => new Set(e.plans.flatMap(p => p.prefs)).size >= 2).sort((a, b) => b.plans.length - a.plans.length || a.name.localeCompare(b.name, 'ja'));
+}
+
 function drawNetwork(plans) {
   const box = $('net'); box.replaceChildren();
-  const hasCo = PLANS.some(p => p.companies.length); $('co-toggle').hidden = $('co-legend').hidden = !hasCo;
+  const hasCo = PLANS.some(p => p.cos.length); $('co-toggle').hidden = $('co-legend').hidden = !hasCo;
   const showCo = hasCo && $('show-co').checked;
+  const shared = sharedCompanies(plans); $('co-n').textContent = shared.length;
+  const all = plans.length <= 8 && plans.reduce((n, p) => n + p.cos.length, 0) <= 150;
+  const sharedKeys = new Set(shared.map(e => e.key)), sharedName = new Map(shared.map(e => [e.key, e.name]));
   const nodes = new Map(), links = new Map();
   const node = (id, label, kind) => { if (!nodes.has(id)) nodes.set(id, {id, label, kind, n: 0}); nodes.get(id).n++; return id; };
   const edge = (a, b) => { const k = a + '|' + b; if (!links.has(k)) links.set(k, {source: a, target: b, n: 0}); links.get(k).n++; };
@@ -212,7 +231,7 @@ function drawNetwork(plans) {
     const os = p.owners.map(o => node('o:' + o.name, o.name, o.pref ? 'pref' : 'muni'));
     const gs = p.genres.map(g => node('g:' + g, g, 'genre'));
     os.forEach(o => gs.forEach(g => edge(o, g)));
-    if (showCo) p.companies.forEach(c => edge(node('c:' + c, c, 'company'), os[0]));
+    if (showCo) p.cos.filter(c => all || sharedKeys.has(c.key)).forEach(c => edge(node('c:' + c.key, sharedName.get(c.key) || c.name, 'company'), os[0]));
   });
   if (!nodes.size) { box.append(el('p', 'muted', '該当する計画はありません。')); return; }
   const N = Array.from(nodes.values()), L = Array.from(links.values());
@@ -238,7 +257,7 @@ function drawNetwork(plans) {
     .on('pointerenter', (e, d) => focus(d)).on('pointerleave', () => focus(null))
     .on('click', (e, d) => { $('q').value = d.label; render(); })
     .append('title').text(d => d.label + '（' + d.n + '件）');
-  g.filter(d => d.kind !== 'company' || N.length < 80).append('text').attr('x', d => d.x).attr('y', d => d.y - r(d) - 3).attr('text-anchor', 'middle')
+  g.filter(d => d.kind !== 'company' || d.n >= 3 || N.length < 110).append('text').attr('x', d => d.x).attr('y', d => d.y - r(d) - 3).attr('text-anchor', 'middle')
     .attr('font-weight', d => (d.kind === 'genre' ? 700 : 400)).text(d => d.label);
 }
 
@@ -250,7 +269,19 @@ function callText(genre, items, prefs) {
     + '出典：内閣官房「これまでに策定された地域未来戦略に関する3類型の計画一覧」\nhttps://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/index.html';
 }
 
+function drawShared(plans) {
+  const shared = sharedCompanies(plans); $('shared-card').hidden = !shared.length;
+  $('shared').replaceChildren(...shared.slice(0, 60).map(e => {
+    const tr = el('tr'); const name = el('td'); const b = el('button', 'linkish', e.name); b.type = 'button';
+    b.addEventListener('click', () => { $('q').value = e.name; show('list'); }); name.append(b);
+    const where = el('td'); e.plans.forEach((p, i) => { if (i) where.append(el('br')); where.append(el('span', 'badge t' + p.type, p.type), ' ' + p.owner + '：', link(p.name, p.plan_url)); });
+    tr.append(name, el('td', 'nw', e.plans.length + '件'), where); return tr;
+  }));
+  $('shared-more').textContent = shared.length > 60 ? '計画数の多い順に60社を表示しています（全' + shared.length + '社）。検索で絞り込むと残りも出ます。' : '';
+}
+
 function drawGroups(plans) {
+  drawShared(plans);
   const groups = GENRES.map(g => { const items = plans.filter(p => p.genres.includes(g)); return {g, items, prefs: PREFS.filter(pf => items.some(p => p.prefs.includes(pf)))}; })
     .filter(x => x.prefs.length >= 2).sort((a, b) => b.prefs.length - a.prefs.length || b.items.length - a.items.length);
   if (!groups.length) { $('groups').replaceChildren(el('p', 'muted', 'この条件では、複数の都道府県にまたがるジャンルはありません。')); return; }
@@ -276,7 +307,15 @@ function drawList(plans) {
     const t = el('td', 'nw'); t.append(el('span', 'badge t' + p.type, p.type));
     const name = el('td'); name.append(link(p.name, p.plan_url));
     const docs = el('td', 'nw'); docs.append(link('概要', p.overview_url)); if (p.companies_url) docs.append(' ／ ', link('企業リスト', p.companies_url));
-    if (p.companies.length) docs.append(el('div', 'muted', p.companies.slice(0, 6).join('、') + (p.companies.length > 6 ? ' ほか' : '')));
+    if (p.cos.length) {
+      const terms = fold($('q').value).split(/\s+/).filter(Boolean);
+      const hit = p.companies.filter(c => terms.some(t => fold(c).includes(t)));
+      const d = el('details'); d.append(el('summary', 'muted', '企業・団体 ' + p.cos.length + '社' + (hit.length ? '（一致 ' + hit.length + '社）' : '')));
+      const names = hit.concat(p.companies.filter(c => !hit.includes(c)));
+      d.append(el('div', 'muted', names.slice(0, 80).join('、') + (names.length > 80 ? ' ほか' + (names.length - 80) + '社（企業リストPDFを参照）' : '')));
+      if (hit.length && hit.length <= 3) docs.append(el('div', 'muted', '一致：' + hit.join('、')));
+      docs.append(d);
+    }
     tr.append(t, el('td', '', p.owner), el('td', '', [p.field, p.items].filter(Boolean).join('／')), el('td', '', p.genres.join('、')), name, docs, el('td', 'nw', p.first_seen ? p.first_seen.replace(/-/g, '/') : '—'));
     return tr;
   }));
@@ -294,8 +333,10 @@ function show(name) {
   render();
 }
 
-Promise.all([get('plans'), get('genres')]).then(([plans, rules]) => {
-  GENRES = rules.map(r => r.genre); PLANS = prepare(plans, rules);
+Promise.all([get('plans'), get('genres'), get('companies').catch(() => ({}))]).then(([plans, rules, lists]) => {
+  GENRES = rules.map(r => r.genre); PLANS = prepare(plans, rules, lists);
+  $('k-co').textContent = new Set(PLANS.flatMap(p => p.cos.map(c => c.key))).size.toLocaleString('ja-JP');
+  $('k-cross').textContent = sharedCompanies(PLANS).length;
   const n = t => PLANS.filter(p => p.type === t).length;
   $('k-a').textContent = n('A'); $('k-b').textContent = n('B'); $('k-c').textContent = n('C');
   const added = PLANS.filter(p => p.first_seen); $('k-new').textContent = added.length;
