@@ -1,0 +1,35 @@
+name: Daily update
+
+on:
+  schedule:
+    - cron: "17 22 * * *" # 毎日 07:17 JST（UTC 22:17）
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test
+        run: python -m unittest discover -s tests -v
+      - name: Check official pages
+        run: python scripts/update.py
+      - name: Commit data
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data state
+          git diff --cached --quiet || git commit -m "data: daily update $(TZ=Asia/Tokyo date +%F)"
+          git push

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地域未来交付金 更新フォロー</title>
+<style>
+:root{--bg:#f6f5f1;--panel:#fff;--fg:#1c2330;--muted:#5d6675;--line:#dcdad2;--accent:#274b8f;--soft:#b9c6de;--ok:#1f7a4d;--bad:#b3261e;--track:#ebe9e2}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--panel:#1c2027;--fg:#e8eaee;--muted:#9aa3b1;--line:#2e343e;--accent:#8fb0ee;--soft:#46587c;--ok:#6fcf9b;--bad:#f2938c;--track:#262b34}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Hiragino Sans","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;font-size:15px;line-height:1.7}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 56px;display:flex;flex-direction:column;gap:20px}
+h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:500;font-size:28px;margin:0 0 8px;letter-spacing:.02em}
+h2{font-size:16px;font-weight:600;margin:0 0 8px}
+p{margin:0}
+.muted{color:var(--muted);font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+.alert{border-color:var(--bad)}
+.alert h2{color:var(--bad)}
+.alert ul{margin:6px 0 0;padding-left:1.2em;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.kpi-value{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:30px;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.3}
+.kpi-value small{font-family:inherit;font-size:14px;margin-left:3px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.chart{display:flex;flex-direction:column;gap:12px;margin-top:12px;min-height:150px}
+.bar-head{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:3px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{height:12px;border-radius:3px;background:var(--track)}
+.fill{height:12px;border-radius:3px;background:var(--accent)}
+.fill.pending{background:var(--soft)}
+.bar-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.head h2{margin:0}
+select{font:inherit;font-size:13px;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px;margin-top:8px}
+th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);padding:6px 10px 6px 8px;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:8px 10px 8px 8px;vertical-align:top}
+td.nw{white-space:nowrap;font-variant-numeric:tabular-nums}
+td a{color:inherit;text-underline-offset:2px}
+td a:hover{color:var(--accent)}
+tr.new td:first-child{box-shadow:inset 3px 0 0 var(--ok);font-weight:600}
+.err{color:var(--bad)}
+details summary{cursor:pointer;color:var(--muted);font-size:13px}
+details ul{margin:8px 0 0;padding-left:1.2em;color:var(--muted);font-size:13px}
+footer{color:var(--muted);font-size:12px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>地域未来交付金 更新フォロー</h1>
+<p id="lead">読み込み中…</p>
+</header>
+
+<section class="card alert" id="alert" hidden><h2 id="alert-title"></h2><p class="muted" id="alert-text"></p><ul id="alert-list"></ul></section>
+
+<section class="card"><h2>前回確認からの変化</h2><p id="summary">—</p><p class="muted">確認日：<span id="checked">—</span><span id="mode"></span></p></section>
+
+<section class="kpis">
+<div class="card"><p class="muted">採択件数（累計・令和8年10月時点）</p><p class="kpi-value"><span id="k-kensu">—</span><small>件</small></p><p class="muted">令和8年4月版から <span id="k-kensu-diff">—</span> 件</p></div>
+<div class="card"><p class="muted">採択額・国費（累計・令和8年10月時点）</p><p class="kpi-value"><span id="k-kokuhi">—</span><small>億円</small></p><p class="muted">交付対象事業費 <span id="k-jigyohi">—</span> 億円</p></div>
+<div class="card"><p class="muted">令和8年度当初予算</p><p class="kpi-value"><span id="k-r8">—</span><small>億円</small></p><p class="muted">令和7年度当初比 <span id="k-r8-diff">—</span> 億円</p></div>
+<div class="card"><p class="muted">令和9年度概算要求（二次情報）</p><p class="kpi-value"><span id="k-r9">—</span><small>億円</small></p><p class="muted">＋事項要求。額は年末の予算編成で決まります</p></div>
+</section>
+
+<section class="two">
+<div class="card"><h2>予算額の推移</h2><p class="muted">単位は億円。薄い色の棒は要求段階の額です。</p><div class="chart" id="budget-chart"></div></div>
+<div class="card"><h2>類型別の採択額（国費）</h2><p class="muted">令和7年度当初・補正と令和8年度当初予算分の累計です。</p><div class="chart" id="type-chart"></div></div>
+</section>
+
+<section class="card">
+<div class="head"><h2>公式サイトの掲載履歴</h2><select id="org" aria-label="発信元で絞り込み"><option value="">すべての発信元</option><option>内閣府</option><option>内閣官房</option></select></div>
+<p class="muted">左端に線のある行は、確認日までの7日間に掲載されたものです。件名から公式ページを開けます。</p>
+<div class="scroll"><table><thead><tr><th>掲載日</th><th>発信元</th><th>区分</th><th>内容</th></tr></thead><tbody id="updates"></tbody></table></div>
+</section>
+
+<section class="card">
+<h2>今後の注目点</h2>
+<p class="muted">公式資料に書かれた予定と、例年の時期から見た目安です。この表は自動更新の対象外で、手で直します。</p>
+<div class="scroll"><table><thead><tr><th>時期</th><th>項目</th><th>状況</th><th>根拠</th></tr></thead><tbody id="watch"></tbody></table></div>
+</section>
+
+<section class="card">
+<h2>毎日確認するページ</h2>
+<div class="scroll"><table><thead><tr><th>ページ</th><th>発信元</th><th>最新の掲載</th><th>見るポイント</th><th>取得</th></tr></thead><tbody id="pages"></tbody></table></div>
+</section>
+
+<details><summary>数字の出どころと留意点</summary><ul>
+<li>採択件数・採択額は、内閣府「地域未来交付金 採択結果について（令和8年10月）」の類型別の値を合計したものです。採択結果・予算・注目点の各表は自動では変わりません。</li>
+<li>令和9年度概算要求の額は、内閣府・内閣官房のページでは確認できておらず、民間の解説記事による二次情報です。</li>
+<li>自動検知した掲載は、新着情報XMLの日付か、行に書かれた日付を掲載日とします。どちらもない場合は検知した日を入れます。</li>
+<li>自動検知はリンクの追加とファイルの差し替えを見ています。本文の文言だけが変わった場合は検知しません。</li>
+</ul></details>
+<footer>データは <a href="https://github.com/RimgO/jp-government-topics">RimgO/jp-government-topics</a> の GitHub Actions が毎朝更新します。出典：内閣府地方創生推進事務局、内閣官房地域未来戦略本部事務局の各ページ。</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n).toLocaleString('ja-JP');
+const signed = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + fmt(Math.abs(n));
+const sum = (rows, f) => rows.reduce((a, r) => a + (Number(r[f]) || 0), 0);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const get = name => fetch('data/' + name + '.json', {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error(name + '.json: HTTP ' + r.status); return r.json(); });
+const addDays = (iso, n) => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+
+function bars(box, rows, label, value, sub, pending) {
+  const max = Math.max(1, ...rows.map(value));
+  box.replaceChildren(...rows.map(r => {
+    const row = el('div');
+    const head = el('div', 'bar-head'); head.append(el('span', '', label(r)), el('span', 'num', fmt(value(r)) + '億円'));
+    const track = el('div', 'track'); const fill = el('div', 'fill' + (pending && pending(r) ? ' pending' : '')); fill.style.width = (value(r) / max * 100) + '%'; track.append(fill);
+    row.append(head, track, el('div', 'bar-sub', sub(r)));
+    return row;
+  }));
+}
+
+function table(body, rows, cols, rowClass) {
+  if (!rows.length) { const td = el('td', 'muted', '該当する掲載はありません。'); td.colSpan = cols.length; const tr = el('tr'); tr.append(td); body.replaceChildren(tr); return; }
+  body.replaceChildren(...rows.map(r => {
+    const tr = el('tr', rowClass ? rowClass(r) : '');
+    cols.forEach(c => {
+      const td = el('td', c.cls || ''); const text = c.text ? c.text(r) : (r[c.f] == null ? '' : String(r[c.f]));
+      const url = c.link ? String(r[c.link] || '') : '';
+      if (url.startsWith('https://')) { const a = el('a', '', text); a.href = url; a.target = '_blank'; a.rel = 'noopener'; td.append(a); } else td.textContent = text;
+      if (c.tdClass) td.className += ' ' + c.tdClass(r);
+      tr.append(td);
+    });
+    return tr;
+  }));
+}
+
+Promise.all(['updates', 'saitaku', 'budget', 'watch', 'pages', 'status'].map(get)).then(([updates, saitaku, budget, watch, pages, status]) => {
+  const st = status[0] || {};
+  const since = st.checked_at ? addDays(st.checked_at, -7) : '';
+  const sorted = updates.slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  const latest = sorted[0];
+  const recent = since ? updates.filter(u => u.date >= since).length : 0;
+  $('lead').textContent = latest
+    ? '内閣府・内閣官房の公式ページで確認できた最新の掲載は、' + latest.date_label + 'の「' + latest.title + '」です。確認日までの7日間の掲載は ' + recent + ' 件です。'
+    : '掲載履歴がまだありません。';
+  $('summary').textContent = st.summary || '—';
+  $('checked').textContent = st.checked_label || '—';
+  $('mode').textContent = st.auto ? '（自動確認）' : '（手動での初回収集）';
+
+  const today = new Date().toISOString().slice(0, 10);
+  const stale = st.checked_at && addDays(st.checked_at, 2) < today;
+  const errors = st.errors || [];
+  if (stale || errors.length) {
+    $('alert').hidden = false;
+    $('alert-title').textContent = stale ? '自動更新が止まっている可能性があります' : '取得できなかった監視対象があります';
+    $('alert-text').textContent = stale ? '最後の確認は ' + st.checked_label + ' です。GitHub Actions の実行状況を確認してください。' : 'このページの掲載は今回の確認に含まれていません。公式ページを直接確認してください。';
+    $('alert-list').replaceChildren(...errors.map(e => el('li', '', e.name + '：' + e.error)));
+  }
+
+  const amount = id => (budget.find(b => b.id === id) || {}).amount;
+  const kensu = sum(saitaku, 'kensu');
+  $('k-kensu').textContent = fmt(kensu);
+  $('k-kensu-diff').textContent = signed(kensu - sum(saitaku, 'kensu_apr'));
+  $('k-kokuhi').textContent = fmt(sum(saitaku, 'kokuhi'));
+  $('k-jigyohi').textContent = fmt(sum(saitaku, 'jigyohi'));
+  $('k-r8').textContent = fmt(amount('r8t'));
+  $('k-r8-diff').textContent = signed(amount('r8t') - amount('r7t'));
+  $('k-r9').textContent = fmt(amount('r9y'));
+
+  bars($('budget-chart'), budget, r => r.label, r => r.amount, r => r.name + '（' + r.stage + '）', r => r.stage !== '成立');
+  bars($('type-chart'), saitaku, r => r.type, r => r.kokuhi, r => fmt(r.kensu) + '件／事業費 ' + fmt(r.jigyohi) + '億円／' + r.dantai);
+
+  const drawUpdates = () => table($('updates'), sorted.filter(u => !$('org').value || u.org === $('org').value),
+    [{f: 'date_label', cls: 'nw'}, {f: 'org', cls: 'nw'}, {f: 'category', cls: 'nw'}, {f: 'title', link: 'url'}],
+    r => (since && r.date >= since ? 'new' : ''));
+  $('org').addEventListener('change', drawUpdates);
+  drawUpdates();
+  table($('watch'), watch, [{f: 'timing', cls: 'nw'}, {f: 'item'}, {f: 'status', cls: 'nw'}, {f: 'basis'}]);
+  table($('pages'), pages, [{f: 'name', link: 'url'}, {f: 'org', cls: 'nw'}, {f: 'latest'}, {f: 'point'},
+    {cls: 'nw', text: r => (r.error ? '失敗' : r.checked ? r.checked.replace(/-/g, '/') : r.url ? '初回実行前' : '対象外'), tdClass: r => (r.error ? 'err' : '')}]);
+}).catch(err => {
+  $('lead').textContent = 'データを読み込めませんでした。';
+  $('alert').hidden = false; $('alert-title').textContent = 'データを読み込めませんでした'; $('alert-text').textContent = String(err.message || err);
+});
+</script>
+</body>
+</html>
