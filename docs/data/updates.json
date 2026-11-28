@@ -1,32 +1,272 @@
 [
-{"id":"u01","date":"2026-11-27","date_label":"2026/11/27","org":"内閣府","category":"地域再生計画","title":"地域再生計画の認定について（第78回・第2弾（最終））","url":"https://www.chisou.go.jp/tiiki/tiikisaisei/dai78nintei.html"},
-{"id":"u02","date":"2026-11-26","date_label":"2026/11/26","org":"内閣府","category":"地域再生計画","title":"地域再生計画の認定について（第1弾）","url":"https://www.chisou.go.jp/tiiki/tiikisaisei/070531nintei.html"},
-{"id":"u03","date":"2026-11-26","date_label":"2026/11/26","org":"内閣官房","category":"会議・戦略","title":"関係副大臣等会議（第9回）：地場産業成長プラン策定への国の伴走支援体制、戦略産業クラスター計画素案の改訂、計画報告","url":"https://www.cas.go.jp/jp/seisaku/chiikimirai/kankei_fukudaijin/dai9/gijishidai.html"},
-{"id":"u04","date":"2026-11-17","date_label":"2026/11/17","org":"内閣府","category":"会議・戦略","title":"地域未来戦略伴走支援制度 令和8年度 中間活動報告を掲載","url":"https://www.chisou.go.jp/sousei/about/banso-shien/index.html"},
-{"id":"u05","date":"2026-10-30","date_label":"2026/10/30","org":"内閣府","category":"採択・交付決定","title":"地域未来推進型 令和8年7月募集の交付対象事業を決定（新規64件・変更375件、計439件）","url":"https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/suishin/pdf/r8_suishin_7.pdf"},
-{"id":"u06","date":"2026-10-30","date_label":"2026/10/30","org":"内閣官房","category":"会議・戦略","title":"関係副大臣等会議（第8回）：地域産業クラスター計画・地場産業成長プランの報告","url":"https://www.cas.go.jp/jp/seisaku/chiikimirai/kankei_fukudaijin/dai8/gijishidai.html"},
-{"id":"u07","date":"2026-10-29","date_label":"2026年10月","org":"内閣府","category":"採択・交付決定","title":"地域未来交付金 採択結果（令和8年10月版）を掲載：累計5,594件・国費2,853億円","url":"https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/pdf/saitaku_r8_7.pdf"},
-{"id":"u08","date":"2026-10-13","date_label":"2026/10/13","org":"内閣府","category":"採択・交付決定","title":"デジタル実装型TYPES（令和7年度補正）交付対象事業を決定","url":"https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/digital/index.html"},
-{"id":"u09","date":"2026-09-30","date_label":"2026/09/30","org":"内閣官房","category":"会議・戦略","title":"関係副大臣等会議（第7回）","url":"https://www.cas.go.jp/jp/seisaku/chiikimirai/kankei_fukudaijin/dai7/gijishidai.html"},
-{"id":"u10","date":"2026-08-28","date_label":"2026/08/28","org":"内閣官房","category":"会議・戦略","title":"関係副大臣等会議（第6回）","url":"https://www.cas.go.jp/jp/seisaku/chiikimirai/kankei_fukudaijin/dai6/gijishidai.html"},
-{"id":"u11","date":"2026-08-07","date_label":"2026/08/07","org":"内閣府","category":"募集・申請","title":"デジタル実装型TYPES 2次募集の制度概要・取扱いを掲載","url":"https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/digital/index.html"},
-{"id":"u12","date":"2026-08-05","date_label":"2026/08/05","org":"内閣府","category":"募集・申請","title":"地域未来推進型を活用する事業に係る地域再生計画の認定申請受付（第78回）を通知","url":"https://www.chisou.go.jp/sousei/news/index.html"},
-{"id":"u13","date":"2026-08-04","date_label":"2026/08/04","org":"内閣府","category":"地域再生計画","title":"第78回地域再生計画の事前相談・認定申請受付を通知（申請9/10〜11、認定は11月下旬予定）","url":"https://www.chisou.go.jp/tiiki/tiikisaisei/kouhyou/260804/nintei.html"},
-{"id":"u14","date":"2026-07-31","date_label":"2026/07/31","org":"内閣官房","category":"会議・戦略","title":"関係副大臣等会議（第5回）","url":"https://www.cas.go.jp/jp/seisaku/chiikimirai/kankei_fukudaijin/dai5/gijishidai.html"},
-{"id":"u15","date":"2026-07-22","date_label":"2026/07/22","org":"内閣府","category":"募集・申請","title":"令和8年7月募集の説明資料：募集区分を変更、計画掲載事業を優先採択。企業向け支援等は令和9年度から実施予定","url":"https://www.chisou.go.jp/sousei/meeting/tihousousei_setumeikai/pdf/r08-07-22-shiryou4.pdf"},
-{"id":"u16","date":"2026-07-21","date_label":"2026/07/21","org":"内閣官房","category":"会議・戦略","title":"地域未来戦略を閣議決定（地域未来戦略本部 第3回・持ち回り）","url":"https://www.cas.go.jp/jp/seisaku/chiikimirai/pdf/20260721_honbun.pdf"},
-{"id":"u17","date":"2026-06-30","date_label":"2026/06/30","org":"内閣官房","category":"会議・戦略","title":"地域未来戦略本部（第2回）","url":"https://www.cas.go.jp/jp/seisaku/chiikimirai/index.html"},
-{"id":"u18","date":"2026-06-29","date_label":"2026/06/29","org":"内閣府","category":"採択・交付決定","title":"デジタル実装定着支援事業 採択結果（3次募集含む）","url":"https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/digital/index.html"},
-{"id":"u19","date":"2026-06-24","date_label":"2026/06/24","org":"内閣官房","category":"会議・戦略","title":"関係副大臣等会議（第4回）：地域未来戦略の政策パッケージを決定","url":"https://www.cas.go.jp/jp/seisaku/chiikimirai/kankei_fukudaijin/dai4/gijishidai.html"},
-{"id":"u20","date":"2026-04-24","date_label":"2026/04/24","org":"内閣府","category":"募集・申請","title":"地域未来推進型を活用する事業に係る地域再生計画の認定申請受付（第77回）を通知","url":"https://www.chisou.go.jp/sousei/news/index.html"},
-{"id":"u21","date":"2026-04-15","date_label":"2026年4月","org":"内閣府","category":"採択・交付決定","title":"地域未来交付金 採択結果（令和8年4月版）を掲載","url":"https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/pdf/saitaku_r8_1.pdf"},
-{"id":"u22","date":"2026-04-03","date_label":"2026/04/03","org":"内閣府","category":"募集・申請","title":"デジタル実装型TYPES 1次募集の制度概要・取扱いを掲載","url":"https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/digital/index.html"},
-{"id":"u23","date":"2026-03-31","date_label":"2026/03/31","org":"内閣府","category":"採択・交付決定","title":"デジタル実装型（令和7年度補正）交付対象事業を決定","url":"https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/digital/index.html"},
-{"id":"u24","date":"2026-02-10","date_label":"2026/02/10","org":"内閣府","category":"採択・交付決定","title":"地域産業構造転換インフラ整備推進型を配分","url":"https://www.chisou.go.jp/sousei/about/kouhukin/infuraseibi/index.html"},
-{"id":"u25","date":"2026-02-04","date_label":"2026/02/04","org":"内閣府","category":"制度・要綱","title":"地域未来交付金 制度要綱（R8.2.4）","url":"https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/pdf/chiikimiraikoufukin_seidoyoukou.pdf"},
-{"id":"u26","date":"2026-01-19","date_label":"2026/01/19","org":"内閣府","category":"募集・申請","title":"地域未来推進型を活用する事業に係る地域再生計画の認定申請受付（第76回）を通知（申請1/26〜28）","url":"https://www.chisou.go.jp/tiiki/tiikisaisei/kouhyou/260119/nintei.html"},
-{"id":"u27","date":"2025-12-24","date_label":"2025/12/24","org":"内閣府","category":"制度・要綱","title":"デジタル実装型 交付要綱・制度概要・TYPEA/Vの取扱いを掲載","url":"https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/digital/index.html"},
-{"id":"u28","date":"2025-12-15","date_label":"2025年12月","org":"内閣府","category":"予算","title":"令和8年度予算（案）の概要：地域未来交付金 1,600億円","url":"https://www.cao.go.jp/yosan/soshiki/r08/yosan_gai_r08.pdf"},
-{"id":"u29","date":"2025-11-15","date_label":"2025年11月","org":"内閣府","category":"予算","title":"令和7年度補正予算（案）の概要：地域未来交付金を創設、1,000億円","url":"https://www.cao.go.jp/yosan/soshiki/r07/yosan_r7_hosei.pdf"},
-{"id":"u30","date":"2025-11-11","date_label":"2025/11/11","org":"内閣官房","category":"会議・戦略","title":"地域未来戦略本部を内閣に設置（閣議決定）","url":"https://www.cas.go.jp/jp/seisaku/chiikimirai/index.html"}
+ {
+  "id": "u01",
+  "date": "2026-11-27",
+  "date_label": "2026/11/27",
+  "org": "内閣府",
+  "category": "地域再生計画",
+  "title": "地域再生計画の認定について（第78回・第2弾（最終））",
+  "url": "https://www.chisou.go.jp/tiiki/tiikisaisei/dai78nintei.html"
+ },
+ {
+  "id": "u02",
+  "date": "2026-11-26",
+  "date_label": "2026/11/26",
+  "org": "内閣府",
+  "category": "地域再生計画",
+  "title": "地域再生計画の認定について（第1弾）",
+  "url": "https://www.chisou.go.jp/tiiki/tiikisaisei/070531nintei.html"
+ },
+ {
+  "id": "u03",
+  "date": "2026-11-26",
+  "date_label": "2026/11/26",
+  "org": "内閣官房",
+  "category": "会議・戦略",
+  "title": "関係副大臣等会議（第9回）：地場産業成長プラン策定への国の伴走支援体制、戦略産業クラスター計画素案の改訂、計画報告",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai/kankei_fukudaijin/dai9/gijishidai.html"
+ },
+ {
+  "id": "u04",
+  "date": "2026-11-17",
+  "date_label": "2026/11/17",
+  "org": "内閣府",
+  "category": "会議・戦略",
+  "title": "地域未来戦略伴走支援制度 令和8年度 中間活動報告を掲載",
+  "url": "https://www.chisou.go.jp/sousei/about/banso-shien/index.html"
+ },
+ {
+  "id": "u05",
+  "date": "2026-10-30",
+  "date_label": "2026/10/30",
+  "org": "内閣府",
+  "category": "採択・交付決定",
+  "title": "地域未来推進型 令和8年7月募集の交付対象事業を決定（新規64件・変更375件、計439件）",
+  "url": "https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/suishin/pdf/r8_suishin_7.pdf"
+ },
+ {
+  "id": "u06",
+  "date": "2026-10-30",
+  "date_label": "2026/10/30",
+  "org": "内閣官房",
+  "category": "会議・戦略",
+  "title": "関係副大臣等会議（第8回）：地域産業クラスター計画・地場産業成長プランの報告",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai/kankei_fukudaijin/dai8/gijishidai.html"
+ },
+ {
+  "id": "u07",
+  "date": "2026-10-29",
+  "date_label": "2026年10月",
+  "org": "内閣府",
+  "category": "採択・交付決定",
+  "title": "地域未来交付金 採択結果（令和8年10月版）を掲載：累計5,594件・国費2,853億円",
+  "url": "https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/pdf/saitaku_r8_7.pdf"
+ },
+ {
+  "id": "u08",
+  "date": "2026-10-13",
+  "date_label": "2026/10/13",
+  "org": "内閣府",
+  "category": "採択・交付決定",
+  "title": "デジタル実装型TYPES（令和7年度補正）交付対象事業を決定",
+  "url": "https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/digital/index.html"
+ },
+ {
+  "id": "u09",
+  "date": "2026-09-30",
+  "date_label": "2026/09/30",
+  "org": "内閣官房",
+  "category": "会議・戦略",
+  "title": "関係副大臣等会議（第7回）",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai/kankei_fukudaijin/dai7/gijishidai.html"
+ },
+ {
+  "id": "u10",
+  "date": "2026-08-28",
+  "date_label": "2026/08/28",
+  "org": "内閣官房",
+  "category": "会議・戦略",
+  "title": "関係副大臣等会議（第6回）",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai/kankei_fukudaijin/dai6/gijishidai.html"
+ },
+ {
+  "id": "u11",
+  "date": "2026-08-07",
+  "date_label": "2026/08/07",
+  "org": "内閣府",
+  "category": "募集・申請",
+  "title": "デジタル実装型TYPES 2次募集の制度概要・取扱いを掲載",
+  "url": "https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/digital/index.html"
+ },
+ {
+  "id": "u12",
+  "date": "2026-08-05",
+  "date_label": "2026/08/05",
+  "org": "内閣府",
+  "category": "募集・申請",
+  "title": "地域未来推進型を活用する事業に係る地域再生計画の認定申請受付（第78回）を通知",
+  "url": "https://www.chisou.go.jp/sousei/news/index.html"
+ },
+ {
+  "id": "u13",
+  "date": "2026-08-04",
+  "date_label": "2026/08/04",
+  "org": "内閣府",
+  "category": "地域再生計画",
+  "title": "第78回地域再生計画の事前相談・認定申請受付を通知（申請9/10〜11、認定は11月下旬予定）",
+  "url": "https://www.chisou.go.jp/tiiki/tiikisaisei/kouhyou/260804/nintei.html"
+ },
+ {
+  "id": "u14",
+  "date": "2026-07-31",
+  "date_label": "2026/07/31",
+  "org": "内閣官房",
+  "category": "会議・戦略",
+  "title": "関係副大臣等会議（第5回）",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai/kankei_fukudaijin/dai5/gijishidai.html"
+ },
+ {
+  "id": "u15",
+  "date": "2026-07-22",
+  "date_label": "2026/07/22",
+  "org": "内閣府",
+  "category": "募集・申請",
+  "title": "令和8年7月募集の説明資料：募集区分を変更、計画掲載事業を優先採択。企業向け支援等は令和9年度から実施予定",
+  "url": "https://www.chisou.go.jp/sousei/meeting/tihousousei_setumeikai/pdf/r08-07-22-shiryou4.pdf"
+ },
+ {
+  "id": "u16",
+  "date": "2026-07-21",
+  "date_label": "2026/07/21",
+  "org": "内閣官房",
+  "category": "会議・戦略",
+  "title": "地域未来戦略を閣議決定（地域未来戦略本部 第3回・持ち回り）",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai/pdf/20260721_honbun.pdf"
+ },
+ {
+  "id": "u17",
+  "date": "2026-06-30",
+  "date_label": "2026/06/30",
+  "org": "内閣官房",
+  "category": "会議・戦略",
+  "title": "地域未来戦略本部（第2回）",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai/index.html"
+ },
+ {
+  "id": "u18",
+  "date": "2026-06-29",
+  "date_label": "2026/06/29",
+  "org": "内閣府",
+  "category": "採択・交付決定",
+  "title": "デジタル実装定着支援事業 採択結果（3次募集含む）",
+  "url": "https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/digital/index.html"
+ },
+ {
+  "id": "u19",
+  "date": "2026-06-24",
+  "date_label": "2026/06/24",
+  "org": "内閣官房",
+  "category": "会議・戦略",
+  "title": "関係副大臣等会議（第4回）：地域未来戦略の政策パッケージを決定",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai/kankei_fukudaijin/dai4/gijishidai.html"
+ },
+ {
+  "id": "u20",
+  "date": "2026-04-24",
+  "date_label": "2026/04/24",
+  "org": "内閣府",
+  "category": "募集・申請",
+  "title": "地域未来推進型を活用する事業に係る地域再生計画の認定申請受付（第77回）を通知",
+  "url": "https://www.chisou.go.jp/sousei/news/index.html"
+ },
+ {
+  "id": "u21",
+  "date": "2026-04-15",
+  "date_label": "2026年4月",
+  "org": "内閣府",
+  "category": "採択・交付決定",
+  "title": "地域未来交付金 採択結果（令和8年4月版）を掲載",
+  "url": "https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/pdf/saitaku_r8_1.pdf"
+ },
+ {
+  "id": "u22",
+  "date": "2026-04-03",
+  "date_label": "2026/04/03",
+  "org": "内閣府",
+  "category": "募集・申請",
+  "title": "デジタル実装型TYPES 1次募集の制度概要・取扱いを掲載",
+  "url": "https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/digital/index.html"
+ },
+ {
+  "id": "u23",
+  "date": "2026-03-31",
+  "date_label": "2026/03/31",
+  "org": "内閣府",
+  "category": "採択・交付決定",
+  "title": "デジタル実装型（令和7年度補正）交付対象事業を決定",
+  "url": "https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/digital/index.html"
+ },
+ {
+  "id": "u24",
+  "date": "2026-02-10",
+  "date_label": "2026/02/10",
+  "org": "内閣府",
+  "category": "採択・交付決定",
+  "title": "地域産業構造転換インフラ整備推進型を配分",
+  "url": "https://www.chisou.go.jp/sousei/about/kouhukin/infuraseibi/index.html"
+ },
+ {
+  "id": "u25",
+  "date": "2026-02-04",
+  "date_label": "2026/02/04",
+  "org": "内閣府",
+  "category": "制度・要綱",
+  "title": "地域未来交付金 制度要綱（R8.2.4）",
+  "url": "https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/pdf/chiikimiraikoufukin_seidoyoukou.pdf"
+ },
+ {
+  "id": "u26",
+  "date": "2026-01-19",
+  "date_label": "2026/01/19",
+  "org": "内閣府",
+  "category": "募集・申請",
+  "title": "地域未来推進型を活用する事業に係る地域再生計画の認定申請受付（第76回）を通知（申請1/26〜28）",
+  "url": "https://www.chisou.go.jp/tiiki/tiikisaisei/kouhyou/260119/nintei.html"
+ },
+ {
+  "id": "u27",
+  "date": "2025-12-24",
+  "date_label": "2025/12/24",
+  "org": "内閣府",
+  "category": "制度・要綱",
+  "title": "デジタル実装型 交付要綱・制度概要・TYPEA/Vの取扱いを掲載",
+  "url": "https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/digital/index.html"
+ },
+ {
+  "id": "u28",
+  "date": "2025-12-15",
+  "date_label": "2025年12月",
+  "org": "内閣府",
+  "category": "予算",
+  "title": "令和8年度予算（案）の概要：地域未来交付金 1,600億円",
+  "url": "https://www.cao.go.jp/yosan/soshiki/r08/yosan_gai_r08.pdf"
+ },
+ {
+  "id": "u29",
+  "date": "2025-11-15",
+  "date_label": "2025年11月",
+  "org": "内閣府",
+  "category": "予算",
+  "title": "令和7年度補正予算（案）の概要：地域未来交付金を創設、1,000億円",
+  "url": "https://www.cao.go.jp/yosan/soshiki/r07/yosan_r7_hosei.pdf"
+ },
+ {
+  "id": "u30",
+  "date": "2025-11-11",
+  "date_label": "2025/11/11",
+  "org": "内閣官房",
+  "category": "会議・戦略",
+  "title": "地域未来戦略本部を内閣に設置（閣議決定）",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai/index.html"
+ }
 ]
