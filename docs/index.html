@@ -58,6 +58,8 @@ footer a{color:inherit}
 
 <section class="card"><h2>前回確認からの変化</h2><p id="summary">—</p><p class="muted">確認日：<span id="checked">—</span><span id="mode"></span></p></section>
 
+<section class="card"><h2>地域未来戦略の計画（タイプB・タイプC）</h2><p id="plans-lead">—</p><p class="muted"><a href="plans.html">計画マップを開く（マトリックス・ネットワーク図・連携候補）→</a></p></section>
+
 <section class="kpis">
 <div class="card"><p class="muted">採択件数（累計・令和8年10月時点）</p><p class="kpi-value"><span id="k-kensu">—</span><small>件</small></p><p class="muted">令和8年4月版から <span id="k-kensu-diff">—</span> 件</p></div>
 <div class="card"><p class="muted">採択額・国費（累計・令和8年10月時点）</p><p class="kpi-value"><span id="k-kokuhi">—</span><small>億円</small></p><p class="muted">交付対象事業費 <span id="k-jigyohi">—</span> 億円</p></div>
@@ -130,7 +132,10 @@ function table(body, rows, cols, rowClass) {
   }));
 }
 
-Promise.all(['updates', 'saitaku', 'budget', 'watch', 'pages', 'status'].map(get)).then(([updates, saitaku, budget, watch, pages, status]) => {
+Promise.all(['updates', 'saitaku', 'budget', 'watch', 'pages', 'status', 'plans'].map(get)).then(([updates, saitaku, budget, watch, pages, status, plans]) => {
+  const live = plans.filter(p => !p.removed), nType = t => live.filter(p => p.type === t).length, added = live.filter(p => p.first_seen);
+  $('plans-lead').textContent = '内閣官房の計画一覧には、タイプB（地域産業クラスター計画）' + nType('B') + '件、タイプC（地場産業成長プラン）' + nType('C') + '件、タイプA（戦略産業クラスター計画）' + nType('A') + '件が掲載されています。'
+    + (added.length ? '初回収集（2026/11/28）以降に ' + added.length + ' 件が追加されました。' : '初回収集（2026/11/28）以降の追加はまだありません。');
   const st = status[0] || {};
   const since = st.checked_at ? addDays(st.checked_at, -7) : '';
   const sorted = updates.slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));

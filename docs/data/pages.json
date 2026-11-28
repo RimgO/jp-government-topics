@@ -78,5 +78,13 @@
   "url": "",
   "latest": "今回は未確認",
   "point": "補正予算案・令和9年度予算案の概要PDF（cao.go.jp/yosan 配下）。一覧ページのURLは今回未確認"
+ },
+ {
+  "id": "p11",
+  "org": "内閣官房",
+  "name": "地域未来戦略に関する3類型の計画一覧",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/index.html",
+  "latest": "タイプA 14件／タイプB 67件／タイプC 21件（2026/11/28時点）",
+  "point": "タイプB（地域産業クラスター計画）・タイプC（地場産業成長プラン）の追加。掲載日の表示はないため、表の行の増加で検知"
  }
 ]

@@ -6,6 +6,8 @@ docs/data/ のJSONへ反映する。標準ライブラリのみで動く。
   feed  新着情報のXML。前回までに見た項目にないものを新規とする
   page  HTMLページ。前回までに見たリンク（URLとリンク文字列の組）にないものを新規とする
   file  PDFなど。URLが同じまま差し替えられたことを Last-Modified / Content-Length で検知する
+  plans 内閣官房「3類型の計画一覧」の表。タイプA（戦略産業クラスター計画）・B（地域産業クラスター計画）・
+        C（地場産業成長プラン）を docs/data/plans.json に写し、表に増えた計画を新規とする
 
 初めて見るページは基準として記録するだけで、新規扱いにしない。
 """
@@ -149,6 +151,128 @@ def parse_feed(body, base):
     return items
 
 
+PLAN_TYPES = {"A": "戦略産業クラスター計画", "B": "地域産業クラスター計画", "C": "地場産業成長プラン"}
+
+
+class PlanParser(HTMLParser):
+    """見出し（Ａ./Ｂ./Ｃ.）の後に続く表を、行ごとのセル（文字列とリンク）として読む。"""
+
+    def __init__(self, base):
+        super().__init__(convert_charrefs=True)
+        self.base, self.type, self.tables = base, "", []
+        self.h2 = self.row = self.cell = None
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "h2":
+            self.h2 = []
+        elif tag == "table":
+            self.tables.append({"type": self.type, "rows": []})
+        elif tag == "tr" and self.tables:
+            self.row = []
+        elif tag in ("td", "th") and self.row is not None:
+            self.cell = {"text": [], "href": "", "head": tag == "th"}
+        elif tag == "a" and self.cell is not None and a.get("href") and not self.cell["href"]:
+            self.cell["href"] = urljoin(self.base, a["href"].strip())
+        elif tag == "br" and self.cell is not None:
+            self.cell["text"].append(" ")
+
+    def handle_endtag(self, tag):
+        if tag == "h2" and self.h2 is not None:
+            head = unicodedata.normalize("NFKC", "".join(self.h2)).strip()[:1].upper()
+            self.type, self.h2 = (head if head in PLAN_TYPES else ""), None
+        elif tag in ("td", "th") and self.cell is not None:
+            self.cell["text"] = norm("".join(self.cell["text"]))
+            self.row.append(self.cell)
+            self.cell = None
+        elif tag == "tr" and self.row is not None:
+            self.tables[-1]["rows"].append(self.row)
+            self.row = None
+
+    def handle_data(self, data):
+        if self.h2 is not None:
+            self.h2.append(data)
+        elif self.cell is not None:
+            self.cell["text"].append(data)
+
+
+def parse_plans(html, base):
+    """計画一覧の表を [{type, owner, field, items, name, plan_url, overview_url, companies_url}] にする。"""
+    parser = PlanParser(base)
+    parser.feed(html)
+    strip_size = lambda t: norm(re.sub(r"[（(]PDF[^）)]*[）)]", "", t))
+    plans = []
+    for table in parser.tables:
+        rows = table["rows"]
+        if table["type"] not in PLAN_TYPES or len(rows) < 2 or not all(c["head"] for c in rows[0]):
+            continue
+        col = {}
+        for i, cell in enumerate(rows[0]):
+            head = unicodedata.normalize("NFKC", cell["text"]).replace(" ", "")
+            if head.startswith(("策定主体", "クラスターの範囲")):
+                col["owner"] = i
+            elif head in ("産業領域", "分野"):
+                col["field"] = i
+            elif head.startswith("作物"):
+                col["items"] = i
+            elif head in ("概要資料", "資料"):
+                col["overview"] = i
+            elif head.startswith("企業リスト"):
+                col["companies"] = i
+            elif head[:2] in ("A.", "B.", "C."):
+                col["plan"] = i
+        if "plan" not in col or "owner" not in col:
+            continue
+        for row in rows[1:]:
+            cell = lambda name: row[col[name]] if name in col and col[name] < len(row) else {"text": "", "href": ""}
+            if not cell("plan")["href"]:
+                continue
+            plans.append({
+                "type": table["type"], "owner": cell("owner")["text"], "field": cell("field")["text"],
+                "items": cell("items")["text"], "name": strip_size(cell("plan")["text"]),
+                "plan_url": cell("plan")["href"], "overview_url": cell("overview")["href"],
+                "companies_url": cell("companies")["href"],
+            })
+    return plans
+
+
+def plan_id(plan):
+    return "k" + hashlib.sha1(plan["plan_url"].encode("utf-8")).hexdigest()[:10]
+
+
+def check_plans(src, fetch, today):
+    """計画一覧を plans.json に反映し、表に増えた計画を新規項目として返す。"""
+    headers, body = fetch(src["url"], "GET")
+    current = parse_plans(decode(headers, body), src["url"])
+    if not current:
+        raise ValueError("計画を1件も読み取れませんでした（ページ構成が変わった可能性）")
+    stored = load(DATA / "plans.json", [])
+    by_id = {p["id"]: p for p in stored}
+    baseline = not stored  # 初回は現状を記録するだけ
+    found = []
+    for plan in current:
+        pid = plan_id(plan)
+        if pid in by_id:
+            by_id[pid].update(plan)
+            by_id[pid].pop("removed", None)
+            continue
+        row = dict(plan, id=pid, first_seen="" if baseline else today)
+        stored.append(row)
+        by_id[pid] = row
+        if not baseline:
+            found.append({
+                "url": plan["plan_url"], "context": "", "date": today, "plain": True,
+                "category": "計画（タイプ%s）" % plan["type"],
+                "text": "タイプ%s（%s）に追加：%s「%s」" % (plan["type"], PLAN_TYPES[plan["type"]], plan["owner"], plan["name"]),
+            })
+    live = {plan_id(p) for p in current}
+    for row in stored:
+        if row["id"] not in live:
+            row["removed"] = True  # 表から消えた計画は残したうえで印を付ける
+    save(DATA / "plans.json", stored)
+    return found
+
+
 def key(item):
     return item["url"] + "|" + item["text"]
 
@@ -162,6 +286,8 @@ def categorize(title, default):
 
 def check_source(src, state, fetch, prev_checked, today):
     """1つの監視対象を確認し、新規とみなした項目のリストを返す。state を更新する。"""
+    if src["kind"] == "plans":
+        return check_plans(src, fetch, today)
     if src["kind"] == "file":
         headers, _ = fetch(src["url"], "HEAD")
         sig = {"last_modified": headers.get("Last-Modified"), "length": headers.get("Content-Length")}
@@ -238,7 +364,7 @@ def run(fetch=http, now=None):
             date = item.get("date") or find_date(item["context"] + item["text"]) or today
             entry = {
                 "id": entry_id, "date": date, "date_label": date.replace("-", "/"), "org": src["org"],
-                "category": categorize(title, src.get("category", "新着情報")), "title": title,
+                "category": item.get("category") or categorize(title, src.get("category", "新着情報")), "title": title,
                 "url": item["url"], "detected_at": today,
             }
             new_entries.append(entry)

@@ -30,7 +30,35 @@ FEED_URL = "https://www.chisou.go.jp/tiiki/news/news_tiiki.xml"
 PDF_URL = "https://www.chisou.go.jp/a/gaiyou.pdf"
 
 
+PLANS_URL = "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/index.html"
+PLANS = """<html><body><div class="right_side"><table><tr><td></td><td></td></tr></table></div><div class="contents">
+<h2>Ａ.戦略産業クラスター計画</h2><div><a href="pdf/a.pdf">（PDF／615KB）</a></div>
+<table class="tbl_giji"><tr><th>ブロック</th><th>クラスターの範囲<br>に入る都道府県</th><th>分野</th><th>資料</th><th>A.戦略産業クラスター計画</th></tr>
+<tr> <td>北海道</td> <td>北海道</td> <td>半導体クラスター</td> <td class="noBreak-cell"><a href="pdf/gaiyo_shiryo1.pdf" target="_blank">概要資料<br class="onlyPC">（PDF／363KB）</a></td> <td class="pcL-spC"><a href="pdf/keikaku1.pdf" target="_blank">フィジカル・インテリジェント・システムの中核を担う半導体　<br class="onlyPC">戦略産業クラスター計画（北海道地域）（PDF／401KB）</a></td> </tr></table>
+<hr><h2>Ｂ.地域産業クラスター計画</h2>
+<table class="tbl_giji"><tr><th>策定主体</th><th>産業領域</th><th>概要資料</th><th>B.地域産業クラスター計画</th><th>企業リスト</th></tr>
+<tr><td>岩手県</td><td>半導体関連産業</td><td><a href="pdf/b-keikaku/iwateken_handotai_1-2.pdf">概要資料（PDF／613KB）</a></td><td><a href="pdf/b-keikaku/iwateken_handotai_1-1.pdf">半導体分野における地域産業クラスター計画（PDF／265KB）</a></td><td><a href="pdf/b-keikaku/iwateken_handotai_1-4.pdf">企業リスト（PDF／313KB）</a></td></tr>
+%s</table>
+<h2>Ｃ.地場産業成長プラン</h2>
+<table class="tbl_giji"><tr><th>策定主体</th><th>分野</th><th>作物・品種等</th><th>概要資料</th><th>C.地場産業成長プラン</th><th>企業リスト</th></tr>
+<tr> <td>北海道<br class="onlyPC">芽室町</td> <td>食・観光分野</td> <td>農業（食）とスキー場</td> <td><a href="pdf/c-keikaku/hokkaido-memurocho_shoku_2-2.pdf" target="_blank">概要資料（PDF／237KB）</a></td> <td><a href="pdf/c-keikaku/hokkaido-memurocho_shoku_2-1.pdf" target="_blank">食・観光分野における地場産業成長プラン（PDF／1100KB）</a></td> <td><a href="pdf/c-keikaku/hokkaido-memurocho_shoku_2-4.pdf" target="_blank">企業リスト（PDF／286KB）</a></td> </tr>
+</table></div></body></html>"""
+NEW_B = ('<tr><td>青森県</td><td>りんご関連産業</td><td><a href="pdf/b-keikaku/aomoriken_ringo_1-2.pdf">概要資料（PDF／1KB）</a></td>'
+         '<td><a href="pdf/b-keikaku/aomoriken_ringo_1-1.pdf">りんご分野における地域産業クラスター計画（PDF／2KB）</a></td>'
+         '<td><a href="pdf/b-keikaku/aomoriken_ringo_1-4.pdf">企業リスト（PDF／3KB）</a></td></tr>')
+
+
 class Parsing(unittest.TestCase):
+    def test_plan_tables(self):
+        plans = update.parse_plans(PLANS % "", PLANS_URL)
+        self.assertEqual([p["type"] for p in plans], ["A", "B", "C"])
+        a, b, c = plans
+        self.assertEqual((a["owner"], a["field"]), ("北海道", "半導体クラスター"))
+        self.assertEqual(a["name"], "フィジカル・インテリジェント・システムの中核を担う半導体 戦略産業クラスター計画（北海道地域）")
+        self.assertEqual(b["plan_url"], "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/b-keikaku/iwateken_handotai_1-1.pdf")
+        self.assertTrue(b["overview_url"].endswith("_1-2.pdf") and b["companies_url"].endswith("_1-4.pdf"))
+        self.assertEqual((c["owner"], c["items"], c["name"]), ("北海道 芽室町", "農業（食）とスキー場", "食・観光分野における地場産業成長プラン"))
+
     def test_dates(self):
         self.assertEqual(update.find_date("令和８年１１月２６日"), "2026-11-26")
         self.assertEqual(update.find_date("令和８年 ６月３０日"), "2026-06-30")
@@ -116,6 +144,26 @@ class Run(unittest.TestCase):
         update.run(self.fetch, datetime(2026, 12, 4, tzinfo=update.JST))
         self.assertEqual(self.read("status.json")[0]["new_count"], 0)  # 復旧後に既存リンクを新規扱いしない
         self.assertNotIn("error", self.read("pages.json")[2])
+
+    def test_new_plan_is_reported(self):
+        cfg = update.load(update.CONFIG, {})
+        cfg["sources"] = [{"id": "plans", "kind": "plans", "org": "内閣官房", "page": "p9", "name": "計画一覧", "url": PLANS_URL}]
+        update.save(update.CONFIG, cfg)
+        extra = [""]
+        fetch = lambda url, method="GET": (None, (PLANS % extra[0]).encode("utf-8"))
+        update.run(fetch, datetime(2026, 12, 2, tzinfo=update.JST))  # 初回は基準の記録だけ
+        self.assertEqual(self.read("status.json")[0]["new_count"], 0)
+        self.assertEqual([p["first_seen"] for p in self.read("plans.json")], ["", "", ""])
+        extra[0] = NEW_B
+        update.run(fetch, datetime(2026, 12, 25, tzinfo=update.JST))
+        plans = self.read("plans.json")
+        self.assertEqual(len(plans), 4)
+        self.assertEqual((plans[3]["owner"], plans[3]["first_seen"]), ("青森県", "2026-12-25"))
+        new = self.read("updates.json")[0]
+        self.assertEqual(new["category"], "計画（タイプB）")
+        self.assertEqual(new["title"], "タイプB（地域産業クラスター計画）に追加：青森県「りんご分野における地域産業クラスター計画」")
+        update.run(fetch, datetime(2026, 12, 26, tzinfo=update.JST))
+        self.assertEqual(self.read("status.json")[0]["new_count"], 0)
 
     def test_all_failed_returns_1(self):
         self.fail = {CAS_URL, FEED_URL, PDF_URL}

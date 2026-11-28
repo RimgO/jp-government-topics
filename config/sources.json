@@ -1,19 +1,143 @@
 {
  "delay_seconds": 1,
  "sources": [
-  {"id": "feed-sousei", "kind": "feed", "org": "内閣府", "page": "p1", "name": "地方創生 新着情報（地方創生）", "url": "https://www.chisou.go.jp/sousei/news/news_sousei.xml", "keywords": ["地域未来", "交付金", "地域再生計画", "伴走支援"]},
-  {"id": "feed-tiiki", "kind": "feed", "org": "内閣府", "page": "p1", "name": "地方創生 新着情報（地域再生ほか）", "url": "https://www.chisou.go.jp/tiiki/news/news_tiiki.xml", "keywords": ["地域未来", "交付金", "地域再生計画", "伴走支援"]},
-  {"id": "koufukin-top", "kind": "page", "org": "内閣府", "page": "p2", "name": "地域未来交付金（トップ）", "url": "https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/index.html"},
-  {"id": "suishin", "kind": "page", "org": "内閣府", "page": "p3", "name": "地域未来推進型", "url": "https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/suishin/index.html"},
-  {"id": "digital", "kind": "page", "org": "内閣府", "page": "p4", "name": "デジタル実装型", "url": "https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/digital/index.html"},
-  {"id": "infura", "kind": "page", "org": "内閣府", "page": "p5", "name": "地域産業構造転換インフラ整備推進型", "url": "https://www.chisou.go.jp/sousei/about/kouhukin/infuraseibi/index.html"},
-  {"id": "bousai", "kind": "page", "org": "内閣府", "page": "p6", "name": "地域防災緊急整備型", "url": "https://www.bousai.go.jp/taisaku/koufukin/index.html"},
-  {"id": "saisei-sinsei", "kind": "page", "org": "内閣府", "page": "p7", "name": "地域再生計画の認定申請", "category": "地域再生計画", "url": "https://www.chisou.go.jp/tiiki/tiikisaisei/sinsei.html"},
-  {"id": "meeting", "kind": "page", "org": "内閣府", "page": "p8", "name": "地方創生に関する説明会資料", "url": "https://www.chisou.go.jp/sousei/meeting_index.html"},
-  {"id": "cas-honbu", "kind": "page", "org": "内閣官房", "page": "p9", "name": "地域未来戦略本部", "category": "会議・戦略", "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai/index.html"},
-  {"id": "file-gaiyou", "kind": "file", "org": "内閣府", "page": "p2", "name": "地域未来交付金 制度概要", "category": "制度・要綱", "url": "https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/pdf/chiikimiraikoufukin_gaiyou.pdf"},
-  {"id": "file-seidoyoukou", "kind": "file", "org": "内閣府", "page": "p2", "name": "地域未来交付金 制度要綱", "category": "制度・要綱", "url": "https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/pdf/chiikimiraikoufukin_seidoyoukou.pdf"},
-  {"id": "file-suishin-gaiyou", "kind": "file", "org": "内閣府", "page": "p3", "name": "地域未来推進型 制度概要", "category": "制度・要綱", "url": "https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/suishin/pdf/chiikimiraikoufukin_suishin_gaiyou.pdf"},
-  {"id": "file-suishin-youkou", "kind": "file", "org": "内閣府", "page": "p3", "name": "地域未来推進型 交付要綱", "category": "制度・要綱", "url": "https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/suishin/pdf/chiikimiraikoufukin_suishin_koufuyoukou.pdf"}
+  {
+   "id": "feed-sousei",
+   "kind": "feed",
+   "org": "内閣府",
+   "page": "p1",
+   "name": "地方創生 新着情報（地方創生）",
+   "url": "https://www.chisou.go.jp/sousei/news/news_sousei.xml",
+   "keywords": [
+    "地域未来",
+    "交付金",
+    "地域再生計画",
+    "伴走支援"
+   ]
+  },
+  {
+   "id": "feed-tiiki",
+   "kind": "feed",
+   "org": "内閣府",
+   "page": "p1",
+   "name": "地方創生 新着情報（地域再生ほか）",
+   "url": "https://www.chisou.go.jp/tiiki/news/news_tiiki.xml",
+   "keywords": [
+    "地域未来",
+    "交付金",
+    "地域再生計画",
+    "伴走支援"
+   ]
+  },
+  {
+   "id": "koufukin-top",
+   "kind": "page",
+   "org": "内閣府",
+   "page": "p2",
+   "name": "地域未来交付金（トップ）",
+   "url": "https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/index.html"
+  },
+  {
+   "id": "suishin",
+   "kind": "page",
+   "org": "内閣府",
+   "page": "p3",
+   "name": "地域未来推進型",
+   "url": "https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/suishin/index.html"
+  },
+  {
+   "id": "digital",
+   "kind": "page",
+   "org": "内閣府",
+   "page": "p4",
+   "name": "デジタル実装型",
+   "url": "https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/digital/index.html"
+  },
+  {
+   "id": "infura",
+   "kind": "page",
+   "org": "内閣府",
+   "page": "p5",
+   "name": "地域産業構造転換インフラ整備推進型",
+   "url": "https://www.chisou.go.jp/sousei/about/kouhukin/infuraseibi/index.html"
+  },
+  {
+   "id": "bousai",
+   "kind": "page",
+   "org": "内閣府",
+   "page": "p6",
+   "name": "地域防災緊急整備型",
+   "url": "https://www.bousai.go.jp/taisaku/koufukin/index.html"
+  },
+  {
+   "id": "saisei-sinsei",
+   "kind": "page",
+   "org": "内閣府",
+   "page": "p7",
+   "name": "地域再生計画の認定申請",
+   "category": "地域再生計画",
+   "url": "https://www.chisou.go.jp/tiiki/tiikisaisei/sinsei.html"
+  },
+  {
+   "id": "meeting",
+   "kind": "page",
+   "org": "内閣府",
+   "page": "p8",
+   "name": "地方創生に関する説明会資料",
+   "url": "https://www.chisou.go.jp/sousei/meeting_index.html"
+  },
+  {
+   "id": "cas-honbu",
+   "kind": "page",
+   "org": "内閣官房",
+   "page": "p9",
+   "name": "地域未来戦略本部",
+   "category": "会議・戦略",
+   "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai/index.html"
+  },
+  {
+   "id": "file-gaiyou",
+   "kind": "file",
+   "org": "内閣府",
+   "page": "p2",
+   "name": "地域未来交付金 制度概要",
+   "category": "制度・要綱",
+   "url": "https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/pdf/chiikimiraikoufukin_gaiyou.pdf"
+  },
+  {
+   "id": "file-seidoyoukou",
+   "kind": "file",
+   "org": "内閣府",
+   "page": "p2",
+   "name": "地域未来交付金 制度要綱",
+   "category": "制度・要綱",
+   "url": "https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/pdf/chiikimiraikoufukin_seidoyoukou.pdf"
+  },
+  {
+   "id": "file-suishin-gaiyou",
+   "kind": "file",
+   "org": "内閣府",
+   "page": "p3",
+   "name": "地域未来推進型 制度概要",
+   "category": "制度・要綱",
+   "url": "https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/suishin/pdf/chiikimiraikoufukin_suishin_gaiyou.pdf"
+  },
+  {
+   "id": "file-suishin-youkou",
+   "kind": "file",
+   "org": "内閣府",
+   "page": "p3",
+   "name": "地域未来推進型 交付要綱",
+   "category": "制度・要綱",
+   "url": "https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/suishin/pdf/chiikimiraikoufukin_suishin_koufuyoukou.pdf"
+  },
+  {
+   "id": "plans",
+   "kind": "plans",
+   "org": "内閣官房",
+   "page": "p11",
+   "name": "地域未来戦略に関する3類型の計画一覧",
+   "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/index.html"
+  }
  ]
 }

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地域未来戦略の計画マップ（タイプA・B・C）</title>
+<style>
+:root{--bg:#f6f5f1;--panel:#fff;--fg:#1c2330;--muted:#5d6675;--line:#dcdad2;--accent:#274b8f;--ok:#1f7a4d;--bad:#b3261e;--track:#ebe9e2;--a:#8a6d1f;--b:#274b8f;--c:#1f7a4d;--cell:39,75,143}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--panel:#1c2027;--fg:#e8eaee;--muted:#9aa3b1;--line:#2e343e;--accent:#8fb0ee;--ok:#6fcf9b;--bad:#f2938c;--track:#262b34;--a:#d9bb66;--b:#8fb0ee;--c:#6fcf9b;--cell:143,176,238}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Hiragino Sans","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;font-size:15px;line-height:1.7}
+main{max-width:1180px;margin:0 auto;padding:28px 20px 56px;display:flex;flex-direction:column;gap:18px}
+h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:500;font-size:28px;margin:0 0 8px;letter-spacing:.02em}
+h2{font-size:16px;font-weight:600;margin:0 0 6px}
+h3{font-size:15px;font-weight:600;margin:0}
+p{margin:0}
+a{color:inherit;text-underline-offset:2px}
+.nav{font-size:13px;color:var(--muted)}
+.muted{color:var(--muted);font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.kpi-value{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:30px;font-variant-numeric:tabular-nums;line-height:1.3}
+.kpi-value small{font-family:inherit;font-size:14px;margin-left:3px}
+.controls{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 16px}
+.controls label{font-size:13px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+input[type=search],select,button{font:inherit;font-size:13px;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 9px}
+input[type=search]{flex:1 1 220px;min-width:160px}
+button{cursor:pointer}
+button:hover{border-color:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.badge{display:inline-block;min-width:1.7em;text-align:center;border-radius:4px;padding:0 5px;font-size:12px;font-weight:600;color:var(--panel)}
+.tA{background:var(--a)}.tB{background:var(--b)}.tC{background:var(--c)}
+.scroll{overflow:auto}
+table{border-collapse:collapse;font-size:13px}
+.list{width:100%;min-width:760px}
+.list th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);padding:6px 10px 6px 6px;white-space:nowrap}
+.list td{border-bottom:1px solid var(--line);padding:8px 10px 8px 6px;vertical-align:top}
+.list td.nw{white-space:nowrap}
+.list tr.new td:first-child{box-shadow:inset 3px 0 0 var(--ok)}
+.matrix th,.matrix td{border:1px solid var(--line);padding:0}
+.matrix thead th{vertical-align:bottom;padding:6px 2px;font-weight:600;font-size:12px;height:150px;min-width:34px;background:var(--panel);position:sticky;top:0;z-index:2}
+.matrix thead th span{writing-mode:vertical-rl;white-space:nowrap}
+.matrix tbody th{text-align:left;padding:4px 10px;white-space:nowrap;font-weight:500;background:var(--panel);position:sticky;left:0;z-index:1}
+.matrix thead th:first-child{left:0;z-index:3}
+.matrix td{text-align:center;width:34px;height:30px;font-variant-numeric:tabular-nums}
+.matrix td button{width:100%;height:100%;border:0;border-radius:0;background:transparent;padding:0;font-weight:600}
+.matrix td button:hover{outline:2px solid var(--accent);outline-offset:-2px}
+.matrix .total{color:var(--muted);padding:0 8px;font-weight:500}
+#net{position:relative;min-height:640px}
+#net svg{display:block;width:100%}
+#net text{font-size:11px;fill:var(--fg);pointer-events:none;paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+#net .link{stroke:var(--muted);stroke-opacity:.35}
+#net .node{cursor:pointer;stroke:var(--panel);stroke-width:1.5px}
+#net .genre{fill:var(--accent)}#net .pref{fill:var(--c)}#net .muni{fill:var(--a)}#net .company{fill:var(--muted)}
+#net .dim{opacity:.12}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted);margin-top:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.group ul{margin:8px 0 10px;padding-left:1.1em;font-size:13px}
+.group li{margin-bottom:3px}
+.group .head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+footer{color:var(--muted);font-size:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="nav"><a href="./">← 地域未来交付金 更新フォロー</a></p>
+<h1>地域未来戦略の計画マップ</h1>
+<p id="lead">読み込み中…</p>
+</header>
+
+<section class="kpis">
+<div class="card"><p class="muted">タイプB 地域産業クラスター計画</p><p class="kpi-value"><span id="k-b">—</span><small>件</small></p></div>
+<div class="card"><p class="muted">タイプC 地場産業成長プラン</p><p class="kpi-value"><span id="k-c">—</span><small>件</small></p></div>
+<div class="card"><p class="muted">タイプA 戦略産業クラスター計画</p><p class="kpi-value"><span id="k-a">—</span><small>件</small></p></div>
+<div class="card"><p class="muted">初回収集後に追加された計画</p><p class="kpi-value"><span id="k-new">—</span><small>件</small></p><p class="muted">初回収集：2026/11/28</p></div>
+</section>
+
+<section class="card controls" aria-label="絞り込み">
+<label><input type="checkbox" class="type" value="B" checked>タイプB</label>
+<label><input type="checkbox" class="type" value="C" checked>タイプC</label>
+<label><input type="checkbox" class="type" value="A">タイプA</label>
+<input type="search" id="q" placeholder="検索：自治体名、分野、品目、企業名（空白区切りで絞り込み）" aria-label="検索語句">
+<select id="period" aria-label="追加時期"><option value="">すべての時期</option><option value="added">初回収集後に追加</option><option value="30">直近30日に追加</option><option value="90">直近90日に追加</option></select>
+<button id="clear" type="button">条件を解除</button>
+<span class="muted" id="count"></span>
+</section>
+
+<nav class="tabs" role="tablist">
+<button role="tab" data-tab="matrix" aria-selected="true">マトリックス</button>
+<button role="tab" data-tab="network" aria-selected="false">ネットワーク図</button>
+<button role="tab" data-tab="groups" aria-selected="false">連携候補</button>
+<button role="tab" data-tab="list" aria-selected="false">一覧</button>
+</nav>
+
+<section class="card" id="tab-matrix">
+<h2>都道府県 × ジャンル</h2>
+<p class="muted">数字は計画の件数です。マスを押すと、その都道府県とジャンルの計画を一覧で開きます。</p>
+<div class="scroll" style="max-height:72vh;margin-top:10px"><table class="matrix"><thead id="m-head"></thead><tbody id="m-body"></tbody></table></div>
+</section>
+
+<section class="card" id="tab-network" hidden>
+<h2>自治体とジャンルのつながり</h2>
+<p class="muted">線は計画を表します。丸に触れるとつながる相手だけを残し、押すとその名前で絞り込みます。</p>
+<label class="muted" id="co-toggle" hidden><input type="checkbox" id="show-co"> 企業を表示</label>
+<div id="net"></div>
+<div class="legend"><span><i class="dot" style="background:var(--accent)"></i>ジャンル</span><span><i class="dot" style="background:var(--c)"></i>都道府県</span><span><i class="dot" style="background:var(--a)"></i>市区町村</span><span id="co-legend" hidden><i class="dot" style="background:var(--muted)"></i>企業</span></div>
+</section>
+
+<section id="tab-groups" hidden>
+<div class="card" style="margin-bottom:14px"><h2>似た動きのある地域</h2><p class="muted">同じジャンルで2つ以上の都道府県が計画を出しているものを、地域数の多い順に並べています。呼びかけ文は下書きなので、送る前に各計画の中身を確認してください。</p></div>
+<div class="groups" id="groups"></div>
+</section>
+
+<section class="card" id="tab-list" hidden>
+<h2>計画の一覧</h2>
+<div class="scroll"><table class="list"><thead><tr><th>種別</th><th>策定主体</th><th>分野・産業領域</th><th>ジャンル</th><th>計画</th><th>資料</th><th>追加日</th></tr></thead><tbody id="list"></tbody></table></div>
+</section>
+
+<details><summary class="muted">このページの読み方と留意点</summary><ul class="muted">
+<li>出典は内閣官房「これまでに策定された地域未来戦略に関する3類型の計画一覧」です。GitHub Actions が毎朝この表を確認し、増えた計画を追加日つきで記録します。</li>
+<li>ジャンルは、分野・品目・計画名に含まれる語句から自動で付けています（docs/data/genres.json）。1つの計画に複数のジャンルが付くことがあり、内閣官房の公式な分類ではありません。</li>
+<li>2026/11/28の初回収集時点で掲載済みだった計画は、公式ページに掲載日の表示がないため追加日が空欄です。</li>
+<li>企業名は、各計画の「企業リスト」PDFからの取り込みがまだできていません。データが入ると、検索・一覧・ネットワーク図に反映されます。</li>
+</ul></details>
+<footer>データは <a href="https://github.com/RimgO/jp-government-topics">RimgO/jp-government-topics</a> の GitHub Actions が更新します。図の描画に <a href="https://d3js.org/">D3</a>（ISC License）を使用しています。</footer>
+</main>
+<script src="vendor/d3.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const link = (text, url) => { if (!String(url || '').startsWith('https://')) return el('span', '', text); const a = el('a', '', text); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a; };
+const get = name => fetch('data/' + name + '.json', {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error(name + '.json: HTTP ' + r.status); return r.json(); });
+const PREFS = '北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県'.split(' ');
+const TYPE = {A: '戦略産業クラスター計画', B: '地域産業クラスター計画', C: '地場産業成長プラン'};
+const daysAgo = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); };
+let PLANS = [], GENRES = [], tab = 'matrix';
+
+// 「鳥取県智頭町」「大阪府・大阪市・堺市」を、都道府県と市区町村の並びに分ける
+function owners(text) {
+  const out = [];
+  String(text).split(/[・、,\s]+/).filter(Boolean).forEach(part => {
+    const pref = PREFS.find(p => part.startsWith(p));
+    if (pref) { out.push({name: pref, pref: true}); if (part.length > pref.length) out.push({name: part.slice(pref.length), pref: false}); }
+    else out.push({name: part, pref: false});
+  });
+  return out;
+}
+
+function prepare(plans, rules) {
+  const tests = rules.map(r => [r.genre, new RegExp(r.pattern)]);
+  return plans.filter(p => !p.removed).map(p => {
+    const text = [p.field, p.items, p.name].join(' ');
+    const genres = tests.filter(t => t[1].test(text)).map(t => t[0]);
+    const own = owners(p.owner);
+    const companies = Array.isArray(p.companies) ? p.companies : [];
+    return Object.assign({}, p, {
+      genres: genres.length ? genres : ['その他'], owners: own, prefs: own.filter(o => o.pref).map(o => o.name), companies,
+      hay: ['タイプ' + p.type, TYPE[p.type], p.owner, own.map(o => o.name).join(' '), p.field, p.items, p.name, genres.join(' '), companies.join(' ')].join(' ').toLowerCase(),
+    });
+  });
+}
+
+function filtered() {
+  const types = Array.from(document.querySelectorAll('.type:checked')).map(c => c.value);
+  const terms = $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const period = $('period').value;
+  const since = period === '30' ? daysAgo(30) : period === '90' ? daysAgo(90) : '';
+  return PLANS.filter(p => types.includes(p.type) && terms.every(t => p.hay.includes(t))
+    && (!period || (period === 'added' ? !!p.first_seen : p.first_seen >= since)));
+}
+
+function drawMatrix(plans) {
+  const genres = GENRES.concat('その他').filter(g => plans.some(p => p.genres.includes(g)));
+  const prefs = PREFS.filter(pf => plans.some(p => p.prefs.includes(pf)));
+  const count = (pf, g) => plans.filter(p => p.prefs.includes(pf) && p.genres.includes(g));
+  const max = Math.max(1, ...prefs.flatMap(pf => genres.map(g => count(pf, g).length)));
+  const head = el('tr'); head.append(el('th', '', ''));
+  genres.forEach(g => { const th = el('th'); th.append(el('span', '', g)); head.append(th); });
+  const th = el('th'); th.append(el('span', '', '計画数')); head.append(th);
+  $('m-head').replaceChildren(head);
+  if (!prefs.length) { const td = el('td', 'muted', '該当する計画はありません。'); td.style.cssText = 'width:auto;padding:10px'; const tr = el('tr'); tr.append(td); $('m-body').replaceChildren(tr); return; }
+  $('m-body').replaceChildren(...prefs.map(pf => {
+    const tr = el('tr'); tr.append(el('th', '', pf));
+    genres.forEach(g => {
+      const hit = count(pf, g); const td = el('td');
+      if (hit.length) {
+        td.style.background = 'rgba(var(--cell),' + (0.14 + 0.5 * hit.length / max) + ')';
+        const b = el('button', '', String(hit.length)); b.type = 'button';
+        b.title = pf + ' × ' + g + '\n' + hit.map(p => '・[' + p.type + '] ' + p.owner + '：' + p.name).join('\n');
+        b.addEventListener('click', () => { $('q').value = pf + ' ' + g; show('list'); });
+        td.append(b);
+      }
+      tr.append(td);
+    });
+    tr.append(el('td', 'total', String(plans.filter(p => p.prefs.includes(pf)).length)));
+    return tr;
+  }));
+}
+
+function drawNetwork(plans) {
+  const box = $('net'); box.replaceChildren();
+  const hasCo = PLANS.some(p => p.companies.length); $('co-toggle').hidden = $('co-legend').hidden = !hasCo;
+  const showCo = hasCo && $('show-co').checked;
+  const nodes = new Map(), links = new Map();
+  const node = (id, label, kind) => { if (!nodes.has(id)) nodes.set(id, {id, label, kind, n: 0}); nodes.get(id).n++; return id; };
+  const edge = (a, b) => { const k = a + '|' + b; if (!links.has(k)) links.set(k, {source: a, target: b, n: 0}); links.get(k).n++; };
+  plans.forEach(p => {
+    const os = p.owners.map(o => node('o:' + o.name, o.name, o.pref ? 'pref' : 'muni'));
+    const gs = p.genres.map(g => node('g:' + g, g, 'genre'));
+    os.forEach(o => gs.forEach(g => edge(o, g)));
+    if (showCo) p.companies.forEach(c => edge(node('c:' + c, c, 'company'), os[0]));
+  });
+  if (!nodes.size) { box.append(el('p', 'muted', '該当する計画はありません。')); return; }
+  const N = Array.from(nodes.values()), L = Array.from(links.values());
+  const W = Math.max(320, box.clientWidth), H = Math.max(520, Math.min(900, 380 + N.length * 5));
+  const r = d => (d.kind === 'genre' ? 7 : d.kind === 'company' ? 3 : 4.5) + Math.sqrt(d.n) * (d.kind === 'genre' ? 2.6 : 1.6);
+  const sim = d3.forceSimulation(N)
+    .force('link', d3.forceLink(L).id(d => d.id).distance(W < 600 ? 46 : 74).strength(0.5))
+    .force('charge', d3.forceManyBody().strength(W < 600 ? -110 : -240))
+    .force('collide', d3.forceCollide(d => r(d) + (W < 600 ? 8 : 16)))
+    .force('x', d3.forceX(W / 2).strength(0.06 * H / W)).force('y', d3.forceY(H / 2).strength(0.06 * W / H))
+    .stop();
+  for (let i = 0; i < 320; i++) sim.tick();
+  N.forEach(d => { d.x = Math.max(r(d) + 4, Math.min(W - r(d) - 4, d.x)); d.y = Math.max(r(d) + 14, Math.min(H - r(d) - 4, d.y)); });
+  const svg = d3.select(box).append('svg').attr('viewBox', [0, 0, W, H]).attr('height', H).attr('role', 'img')
+    .attr('aria-label', '自治体とジャンルのつながりを表すネットワーク図。' + N.filter(d => d.kind === 'genre').length + 'ジャンル、' + N.filter(d => d.kind !== 'genre').length + '地域・企業');
+  const line = svg.append('g').selectAll('line').data(L).join('line').attr('class', 'link')
+    .attr('x1', d => d.source.x).attr('y1', d => d.source.y).attr('x2', d => d.target.x).attr('y2', d => d.target.y).attr('stroke-width', d => 0.8 + d.n * 0.9);
+  const near = new Map(N.map(d => [d.id, new Set([d.id])]));
+  L.forEach(l => { near.get(l.source.id).add(l.target.id); near.get(l.target.id).add(l.source.id); });
+  const g = svg.append('g').selectAll('g').data(N).join('g');
+  const focus = d => { g.classed('dim', n => d && !near.get(d.id).has(n.id)); line.classed('dim', l => d && l.source.id !== d.id && l.target.id !== d.id); };
+  g.append('circle').attr('class', d => 'node ' + d.kind).attr('cx', d => d.x).attr('cy', d => d.y).attr('r', r)
+    .on('pointerenter', (e, d) => focus(d)).on('pointerleave', () => focus(null))
+    .on('click', (e, d) => { $('q').value = d.label; render(); })
+    .append('title').text(d => d.label + '（' + d.n + '件）');
+  g.filter(d => d.kind !== 'company' || N.length < 80).append('text').attr('x', d => d.x).attr('y', d => d.y - r(d) - 3).attr('text-anchor', 'middle')
+    .attr('font-weight', d => (d.kind === 'genre' ? 700 : 400)).text(d => d.label);
+}
+
+function callText(genre, items, prefs) {
+  return '【連携のご相談】' + genre + '分野の計画について\n\n'
+    + '地域未来戦略のもとで、' + genre + '分野では' + prefs.length + '都道府県・' + items.length + '件の計画が公表されています。\n'
+    + items.map(p => '・' + p.owner + '「' + p.name + '」（タイプ' + p.type + '）').join('\n')
+    + '\n\n人材の確保、サプライチェーン、販路開拓など共通する課題について、情報交換の場を設けませんか。\n'
+    + '出典：内閣官房「これまでに策定された地域未来戦略に関する3類型の計画一覧」\nhttps://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/index.html';
+}
+
+function drawGroups(plans) {
+  const groups = GENRES.map(g => { const items = plans.filter(p => p.genres.includes(g)); return {g, items, prefs: PREFS.filter(pf => items.some(p => p.prefs.includes(pf)))}; })
+    .filter(x => x.prefs.length >= 2).sort((a, b) => b.prefs.length - a.prefs.length || b.items.length - a.items.length);
+  if (!groups.length) { $('groups').replaceChildren(el('p', 'muted', 'この条件では、複数の都道府県にまたがるジャンルはありません。')); return; }
+  $('groups').replaceChildren(...groups.map(x => {
+    const card = el('div', 'card group'); const head = el('div', 'head');
+    head.append(el('h3', '', x.g), el('span', 'muted', x.prefs.length + '都道府県・' + x.items.length + '件'));
+    const types = new Set(x.items.map(p => p.type));
+    const note = el('p', 'muted', x.prefs.join('、') + (types.size > 1 ? '（タイプ' + Array.from(types).sort().join('・') + 'にまたがる）' : ''));
+    const ul = el('ul'); x.items.forEach(p => { const li = el('li'); li.append(el('span', 'badge t' + p.type, p.type), ' ' + p.owner + '：', link(p.name, p.plan_url)); ul.append(li); });
+    const copy = el('button', '', '呼びかけ文をコピー'); copy.type = 'button';
+    copy.addEventListener('click', () => navigator.clipboard.writeText(callText(x.g, x.items, x.prefs)).then(() => { copy.textContent = 'コピーしました'; setTimeout(() => { copy.textContent = '呼びかけ文をコピー'; }, 1800); }, () => { copy.textContent = 'コピーできませんでした'; }));
+    const open = el('button', '', '一覧で見る'); open.type = 'button'; open.style.marginLeft = '8px';
+    open.addEventListener('click', () => { $('q').value = x.g; show('list'); });
+    card.append(head, note, ul, copy, open);
+    return card;
+  }));
+}
+
+function drawList(plans) {
+  if (!plans.length) { const td = el('td', 'muted', '該当する計画はありません。'); td.colSpan = 7; const tr = el('tr'); tr.append(td); $('list').replaceChildren(tr); return; }
+  $('list').replaceChildren(...plans.map(p => {
+    const tr = el('tr', p.first_seen ? 'new' : '');
+    const t = el('td', 'nw'); t.append(el('span', 'badge t' + p.type, p.type));
+    const name = el('td'); name.append(link(p.name, p.plan_url));
+    const docs = el('td', 'nw'); docs.append(link('概要', p.overview_url)); if (p.companies_url) docs.append(' ／ ', link('企業リスト', p.companies_url));
+    if (p.companies.length) docs.append(el('div', 'muted', p.companies.slice(0, 6).join('、') + (p.companies.length > 6 ? ' ほか' : '')));
+    tr.append(t, el('td', '', p.owner), el('td', '', [p.field, p.items].filter(Boolean).join('／')), el('td', '', p.genres.join('、')), name, docs, el('td', 'nw', p.first_seen ? p.first_seen.replace(/-/g, '/') : '—'));
+    return tr;
+  }));
+}
+
+function render() {
+  const plans = filtered();
+  $('count').textContent = plans.length + ' 件を表示';
+  ({matrix: drawMatrix, network: drawNetwork, groups: drawGroups, list: drawList})[tab](plans);
+}
+function show(name) {
+  tab = name;
+  document.querySelectorAll('[role=tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+  ['matrix', 'network', 'groups', 'list'].forEach(t => { $('tab-' + t).hidden = t !== name; });
+  render();
+}
+
+Promise.all([get('plans'), get('genres')]).then(([plans, rules]) => {
+  GENRES = rules.map(r => r.genre); PLANS = prepare(plans, rules);
+  const n = t => PLANS.filter(p => p.type === t).length;
+  $('k-a').textContent = n('A'); $('k-b').textContent = n('B'); $('k-c').textContent = n('C');
+  const added = PLANS.filter(p => p.first_seen); $('k-new').textContent = added.length;
+  const bc = PLANS.filter(p => p.type !== 'A');
+  $('lead').textContent = '内閣官房が公表している計画は、タイプB（地域産業クラスター計画）が' + n('B') + '件、タイプC（地場産業成長プラン）が' + n('C') + '件で、'
+    + PREFS.filter(pf => bc.some(p => p.prefs.includes(pf))).length + '都道府県に広がっています。'
+    + (added.length ? '直近の追加は ' + added.map(p => p.first_seen).sort().pop().replace(/-/g, '/') + ' です。' : '初回収集（2026/11/28）以降の追加はまだありません。');
+  document.querySelectorAll('.type').forEach(c => c.addEventListener('change', render));
+  $('q').addEventListener('input', render); $('period').addEventListener('change', render); $('show-co').addEventListener('change', render);
+  $('clear').addEventListener('click', () => { $('q').value = ''; $('period').value = ''; render(); });
+  document.querySelectorAll('[role=tab]').forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+  let timer; window.addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(() => { if (tab === 'network') render(); }, 200); });
+  render();
+}).catch(err => { $('lead').textContent = 'データを読み込めませんでした：' + (err.message || err); });
+</script>
+</body>
+</html>
