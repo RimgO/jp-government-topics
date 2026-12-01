@@ -1,5 +1,15 @@
 [
  {
+  "id": "a31d007feed",
+  "date": "2026-12-01",
+  "date_label": "2026/12/01",
+  "org": "内閣官房",
+  "category": "会議・戦略",
+  "title": "地域未来戦略本部：地域未来戦略",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/index.html",
+  "detected_at": "2026-12-01"
+ },
+ {
   "id": "u01",
   "date": "2026-11-27",
   "date_label": "2026/11/27",
