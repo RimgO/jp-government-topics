@@ -1,5 +1,25 @@
 [
  {
+  "id": "aec1ac6b2ef",
+  "date": "2026-12-03",
+  "date_label": "2026/12/03",
+  "org": "内閣府",
+  "category": "会議・戦略",
+  "title": "地方創生に関する説明会資料：これまでに策定された地域未来戦略に関する3類型の計画一覧",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/index.html",
+  "detected_at": "2026-12-03"
+ },
+ {
+  "id": "a1c36727390",
+  "date": "2026-12-03",
+  "date_label": "2026/12/03",
+  "org": "内閣府",
+  "category": "会議・戦略",
+  "title": "地方創生に関する説明会資料：地域未来戦略特設サイト",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/index.html",
+  "detected_at": "2026-12-03"
+ },
+ {
   "id": "a31d007feed",
   "date": "2026-12-01",
   "date_label": "2026/12/01",
