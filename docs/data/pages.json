@@ -6,7 +6,7 @@
   "url": "https://www.chisou.go.jp/sousei/news/index.html",
   "latest": "2026/11/27 地域再生計画の認定（第2弾（最終））",
   "point": "通知・認定・採択の第一報が出る。最優先で確認",
-  "checked": "2026-12-03"
+  "checked": "2026-12-04"
  },
  {
   "id": "p2",
@@ -15,7 +15,7 @@
   "url": "https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/index.html",
   "latest": "採択結果（令和8年10月）／制度要綱（R8.2.4）",
   "point": "制度概要・制度要綱・採択結果PDFの差し替え。新着欄がなく日付表示もないためリンク一覧の差分で検知",
-  "checked": "2026-12-03"
+  "checked": "2026-12-04"
  },
  {
   "id": "p3",
@@ -24,7 +24,7 @@
   "url": "https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/suishin/index.html",
   "latest": "交付対象事業の決定（令和8年7月募集）",
   "point": "交付要綱、募集回ごとの交付対象事業決定",
-  "checked": "2026-12-03"
+  "checked": "2026-12-04"
  },
  {
   "id": "p4",
@@ -33,7 +33,7 @@
   "url": "https://www.chisou.go.jp/sousei/about/chiikimiraikoufukin/digital/index.html",
   "latest": "2026/10/13 TYPES交付対象事業の決定",
   "point": "交付要綱・制度概要・Q&A・採択結果。次期募集資料の掲載",
-  "checked": "2026-12-03"
+  "checked": "2026-12-04"
  },
  {
   "id": "p5",
@@ -42,7 +42,7 @@
   "url": "https://www.chisou.go.jp/sousei/about/kouhukin/infuraseibi/index.html",
   "latest": "配分（令和8年2月10日）",
   "point": "推進会議の開催、交付要綱、配分",
-  "checked": "2026-12-03"
+  "checked": "2026-12-04"
  },
  {
   "id": "p6",
@@ -51,7 +51,7 @@
   "url": "https://www.bousai.go.jp/taisaku/koufukin/index.html",
   "latest": "今回は未確認",
   "point": "内閣府防災のページ。募集・採択の掲載",
-  "checked": "2026-12-03"
+  "checked": "2026-12-04"
  },
  {
   "id": "p7",
@@ -60,7 +60,7 @@
   "url": "https://www.chisou.go.jp/tiiki/tiikisaisei/sinsei.html",
   "latest": "第78回認定申請関係",
   "point": "推進型の前提となる計画認定。次は第79回の受付通知",
-  "checked": "2026-12-03"
+  "checked": "2026-12-04"
  },
  {
   "id": "p8",
@@ -69,7 +69,7 @@
   "url": "https://www.chisou.go.jp/sousei/meeting_index.html",
   "latest": "2026/12/03 地方創生に関する説明会資料：地域未来戦略特設サイト",
   "point": "募集ごとの変更点をまとめた説明資料が出る",
-  "checked": "2026-12-03"
+  "checked": "2026-12-04"
  },
  {
   "id": "p9",
@@ -78,7 +78,7 @@
   "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai/index.html",
   "latest": "2026/12/01 地域未来戦略本部：地域未来戦略",
   "point": "本部・副大臣等会議の開催、議事要旨、戦略の改訂",
-  "checked": "2026-12-03"
+  "checked": "2026-12-04"
  },
  {
   "id": "p10",
@@ -95,6 +95,6 @@
   "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/index.html",
   "latest": "タイプA 14件／タイプB 67件／タイプC 21件（2026/11/28時点）",
   "point": "タイプB（地域産業クラスター計画）・タイプC（地場産業成長プラン）の追加。掲載日の表示はないため、表の行の増加で検知",
-  "checked": "2026-12-03"
+  "checked": "2026-12-04"
  }
 ]
