@@ -1,5 +1,485 @@
 [
  {
+  "id": "a7b4fe3ba5f",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプB）",
+  "title": "タイプB（地域産業クラスター計画）に追加：岩手県「医療機器・ヘルステック等分野における地域産業クラスター計画」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/b-keikaku/iwateken_iryoukiki_1-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a70183c5350",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプB）",
+  "title": "タイプB（地域産業クラスター計画）に追加：山形県「バイオテクノロジー分野における地域産業クラスター計画」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/b-keikaku/yamagataken_baio_1-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "ace235d63d1",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプB）",
+  "title": "タイプB（地域産業クラスター計画）に追加：福島県「医療機器産業分野における地域産業クラスター計画」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/b-keikaku/fukushimaken_iryoukiki_1-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a1af9bc17ba",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプB）",
+  "title": "タイプB（地域産業クラスター計画）に追加：福島県「エネルギー・環境・リサイクル関連産業分野における地域産業クラスター計画」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/b-keikaku/fukushimaken_hatuden_1-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a831c9fcedb",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプB）",
+  "title": "タイプB（地域産業クラスター計画）に追加：千葉県「航空宇宙分野における地域産業クラスター計画」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/b-keikaku/chibaken_kokuuchu_1-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a71ab1c5de2",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプB）",
+  "title": "タイプB（地域産業クラスター計画）に追加：神奈川県「海洋・フードテック分野における地域産業クラスター計画」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/b-keikaku/kanagawaken_kaiyou_1-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a3872dc7960",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプB）",
+  "title": "タイプB（地域産業クラスター計画）に追加：神奈川県「ヘルスイノベーション分野における地域産業クラスター計画」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/b-keikaku/kanagawaken_herusu_1-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a1309524556",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプB）",
+  "title": "タイプB（地域産業クラスター計画）に追加：神奈川県横浜市「造船分野における地域産業クラスター計画」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/b-keikaku/kanagawaken-yokohamashi_zosen_1-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a5a380fbcfd",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプB）",
+  "title": "タイプB（地域産業クラスター計画）に追加：石川県「食文化・観光分野における地域産業クラスター計画」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/b-keikaku/ishikawaken_shokubunka_1-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a8f6525ac3f",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプB）",
+  "title": "タイプB（地域産業クラスター計画）に追加：石川県「部素材加工技術を活かした航空関連産業クラスター計画」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/b-keikaku/ishikawaken_koku_1-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "af4c4b63021",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプB）",
+  "title": "タイプB（地域産業クラスター計画）に追加：長野県「フードテック分野における先進的地域産業クラスター計画​」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/b-keikaku/naganoken_syokuhin_1-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a38b81e3538",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプB）",
+  "title": "タイプB（地域産業クラスター計画）に追加：愛知県「次世代自動車・モビリティ産業分野における地域産業クラスター計画」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/b-keikaku/aichiken_jidosha_1-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a6103a7518c",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプB）",
+  "title": "タイプB（地域産業クラスター計画）に追加：三重県「航空宇宙分野における地域産業クラスター計画」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/b-keikaku/mieken_koukuki_1-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "aed9fc606a6",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプB）",
+  "title": "タイプB（地域産業クラスター計画）に追加：滋賀県「次世代モビリティ・航空宇宙産業分野を支える地域産業クラスター計画」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/b-keikaku/shigaken_kokuuchu_1-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a126bf95316",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプB）",
+  "title": "タイプB（地域産業クラスター計画）に追加：京都府「地域・観光ブランドを活かしたフードテック関連産業クラスター計画」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/b-keikaku/kyotofu_kokuuchu_1-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a4b3be62f6b",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプB）",
+  "title": "タイプB（地域産業クラスター計画）に追加：和歌山県「化学分野における地域産業クラスター計画」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/b-keikaku/wakayamaken_kagakuseihin_1-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "ab81dfed970",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプB）",
+  "title": "タイプB（地域産業クラスター計画）に追加：広島県「バイオ・ヘルスケア関連分野における地域産業クラスター計画」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/b-keikaku/hiroshimaken_baio_1-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a1cb8f6b063",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプB）",
+  "title": "タイプB（地域産業クラスター計画）に追加：広島県「サーキュラーエコノミーを軸とした環境関連産業における地域産業クラスター計画」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/b-keikaku/hiroshimaken_kankyou_1-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "accc62a2440",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプB）",
+  "title": "タイプB（地域産業クラスター計画）に追加：高知県「木材産業分野における地域産業クラスター計画」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/b-keikaku/kochiken_mokuzai_1-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a89daa5c904",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプB）",
+  "title": "タイプB（地域産業クラスター計画）に追加：福岡県「バイオ産業分野における地域産業クラスター計画」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/b-keikaku/fukuokaken_baio_1-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "af5d807eca2",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプB）",
+  "title": "タイプB（地域産業クラスター計画）に追加：長崎県「航空機関連産業分野における地域産業クラスター計画」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/b-keikaku/nagasakiken_koukuki_1-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "aa0ba24c487",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプB）",
+  "title": "タイプB（地域産業クラスター計画）に追加：鹿児島県「ブリ類養殖（魚類養殖業）における地域産業クラスター計画」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/b-keikaku/kagoshimaken_buri_1-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "ae77fb11cac",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプC）",
+  "title": "タイプC（地場産業成長プラン）に追加：岩手県「水産業分野における地場産業成長プラン」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/c-keikaku/iwateken_samon_2-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "acdfb0c2d34",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプC）",
+  "title": "タイプC（地場産業成長プラン）に追加：岩手県「水産業分野における地場産業成長プラン」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/c-keikaku/iwateken_uni_2-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a8912b51e1c",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプC）",
+  "title": "タイプC（地場産業成長プラン）に追加：宮城県「水産業・水産加工業・水産流通業分野 における地場産業成長プラン」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/c-keikaku/miyagiken_ginzake_2-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a0dc2828318",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプC）",
+  "title": "タイプC（地場産業成長プラン）に追加：宮城県「農業分野・いちごにおける地場産業成長プラン」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/c-keikaku/miyagiken_ichigo_2-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a6541716148",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプC）",
+  "title": "タイプC（地場産業成長プラン）に追加：山形県 米沢市「情報・エレクトロニクス関連分野における地場産業成長プラン」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/c-keikaku/yamagataken-yonezawashi_joho_2-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a413f40a24c",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプC）",
+  "title": "タイプC（地場産業成長プラン）に追加：山形県 米沢市「繊維工業分野における地場産業成長プラン」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/c-keikaku/yamagataken-yonezawashi_yonezawaori_2-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "afa4905e3a3",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプC）",
+  "title": "タイプC（地場産業成長プラン）に追加：福島県 郡山市「食・観光分野における地場産業成長プラン」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/c-keikaku/fukushimaken-koriyamashi_ongaku_2-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a0aa363a507",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプC）",
+  "title": "タイプC（地場産業成長プラン）に追加：茨城県「水産分野（常陸乃国まさば）における地場産業成長プラン」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/c-keikaku/ibarakiken_masaba_2-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "ae4cf6ee54d",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプC）",
+  "title": "タイプC（地場産業成長プラン）に追加：茨城県「水産分野（霞ヶ浦キャビア）における地場産業成長プラン」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/c-keikaku/ibarakiken_kyabia_2-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a4bbc6d7b90",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプC）",
+  "title": "タイプC（地場産業成長プラン）に追加：茨城県「林業・木材産業分野（県産木材）における地場産業成長プラン」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/c-keikaku/ibarakiken_mokuzai_2-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "ad046bc90a5",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプC）",
+  "title": "タイプC（地場産業成長プラン）に追加：栃木県「農業分野における地場産業成長プラン」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/c-keikaku/tochigiken_ichigo_2-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a3fa2182c57",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプC）",
+  "title": "タイプC（地場産業成長プラン）に追加：富山県「コメ・コメ加工品分野における地場産業成長プラン」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/c-keikaku/toyamaken_kome_2-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "af1f3f6e473",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプC）",
+  "title": "タイプC（地場産業成長プラン）に追加：岐阜県 下呂市「観光業分野における地場産業成長プラン」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/c-keikaku/gifuken-geroshi_onsen_2-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a6d5e8ab7f8",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプC）",
+  "title": "タイプC（地場産業成長プラン）に追加：静岡県 御殿場市「農業及び観光分野における地場産業成長プラン」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/c-keikaku/shizuokaken-gotembashi_kome_2-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a074fdefbee",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプC）",
+  "title": "タイプC（地場産業成長プラン）に追加：愛知県「水産分野（養殖二枚貝）における地場産業成長プラン」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/c-keikaku/aichiken_asari_2-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "af72fb21080",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプC）",
+  "title": "タイプC（地場産業成長プラン）に追加：愛知県「水産分野（養殖ウナギ）における地場産業成長プラン」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/c-keikaku/aichiken_unagi_2-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "af34c9c60f1",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプC）",
+  "title": "タイプC（地場産業成長プラン）に追加：三重県「漁業分野における地場産業成長プラン」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/c-keikaku/mieken_buri_2-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a8d964e118a",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプC）",
+  "title": "タイプC（地場産業成長プラン）に追加：滋賀県 竜王町「地域バイオマス資源を活用した環境配慮型農業における​地場産業成長プラン」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/c-keikaku/shigaken-riyuocho_baiomasu_2-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "ab891f079e7",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプC）",
+  "title": "タイプC（地場産業成長プラン）に追加：京都府「農業分野（宇治茶）における地場産業成長プラン」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/c-keikaku/kyotofu_ujicha_2-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "aac4bae5df4",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプC）",
+  "title": "タイプC（地場産業成長プラン）に追加：大阪府 岸和田市「地域資源循環分野における地場産業成長プラン」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/c-keikaku/osakafu-kishiwadashi_take_2-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a52e316b67c",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプC）",
+  "title": "タイプC（地場産業成長プラン）に追加：岡山県「県産果物（桃、ぶどう、晴苺）における地場産業成長プラン」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/c-keikaku/okayamaken_momo_2-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a556bb861f3",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプC）",
+  "title": "タイプC（地場産業成長プラン）に追加：徳島県 美馬市「農業分野における地場産業成長プラン」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/c-keikaku/tokushimaken-mimashi_yuzu_2-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "afc3a39915c",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプC）",
+  "title": "タイプC（地場産業成長プラン）に追加：高知県 馬路村「農業分野における地場産業成長プラン」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/c-keikaku/kochiken-umajimura_yuzu_2-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a8aa15c89ae",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプC）",
+  "title": "タイプC（地場産業成長プラン）に追加：佐賀県 佐賀市「一般廃棄物＋農業分野における地場産業成長プラン」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/c-keikaku/sagaken-sagashi_gx_2-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "aadf786f42c",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプC）",
+  "title": "タイプC（地場産業成長プラン）に追加：大分県「自動車産業分野における地場産業成長プラン」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/c-keikaku/oitaken_jidosha_2-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
+  "id": "a8b7592d68b",
+  "date": "2026-12-10",
+  "date_label": "2026/12/10",
+  "org": "内閣官房",
+  "category": "計画（タイプC）",
+  "title": "タイプC（地場産業成長プラン）に追加：宮崎県「農業（施設園芸）分野における地場産業成長プラン」",
+  "url": "https://www.cas.go.jp/jp/seisaku/chiikimirai2/sangyo-keikaku/pdf/c-keikaku/miyazakiken_engei_2-1.pdf",
+  "detected_at": "2026-12-10"
+ },
+ {
   "id": "a82f0594c24",
   "date": "2026-11-26",
   "date_label": "2026/11/26",
